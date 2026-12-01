@@ -10,7 +10,7 @@ const T = {
     volumeMonthly: 'حجم التداول الشهري (دولار)', tradeType: 'نوع التداول', spot: 'فوري', futures: 'عقود', includeTier: 'احسب مكافأة مستواك',
     calcFees: 'الرسوم اللي بتدفعها', baseBack: 'الاسترجاع الأساسي', tierBonus: 'مكافأة المستوى', monthTotal: 'إجمالي الشهر', yearTotal: 'إجمالي السنة', compareTitle: 'مقارنة المنصات بنفس الحجم',
     loginActivity: 'نشاط تسجيل الدخول', thisDevice: 'الجهاز ده', signOutOthers: 'خروج', tSignedOut: 'اتسجل الخروج من الجهاز',
-    pRewards: 'المكافآت', pSupport: 'الدعم', new: 'جديد', notifications: 'الإشعارات', markRead: 'تحديد الكل كمقروء', in48h: 'خلال 48 ساعة', wdCount: ' طلب سحب',
+    pRewards: 'الحملات', pSupport: 'خدمة العملاء', new: 'جديد', notifications: 'الإشعارات', markRead: 'تحديد الكل كمقروء', in48h: 'خلال 48 ساعة', wdCount: ' طلب سحب',
     yourLevel: 'مستواك', cashbackRate: 'نسبة استرجاع إضافية', nextLevel: 'فاضل {x} تداول للمستوى {n}', maxLevel: 'إنت في أعلى مستوى',
     dailyCheck: 'تسجيل الحضور اليومي', streak: 'سلسلة {n} يوم', checkIn: 'سجّل حضورك (+10 نقاط)', checkedIn: 'سجّلت النهارده، تعالى بكره', day: 'يوم',
     quick: 'اختصارات', qLink: 'ربط حساب', qWithdraw: 'سحب أرباح', qRewards: 'المكافآت', qSupport: 'كلّم الدعم',
@@ -23,7 +23,7 @@ const T = {
     open: 'مفتوحة', answered: 'اتردّ عليها', tTicket: 'اتبعتت التذكرة، هنرد عليك قريب', topics: ['ربط حساب', 'سحب', 'عمولة ناقصة', 'حاجة تانية'],
     n1: 'اتضاف 12.40 دولار عمولة من OKX', n2: 'أهلًا بيك في تريديكس!', n3: 'عرض جديد على Bitget بدأ', nLinked: 'طلب ربط {x} اتبعت', nWd: 'طلب سحب {x} اتسجل', ago: 'دلوقتي',
     tiers: ['برونزي', 'فضي', 'ذهبي', 'بلاتيني'],
-    brand: 'تريديكس', pOverview: 'نظرة عامة', pAccounts: 'الحسابات المربوطة', pWithdraw: 'السحب', pHistory: 'السجل', pReferrals: 'الإحالات', pSettings: 'الإعدادات',
+    brand: 'تريديكس', pOverview: 'لوحة التحكم', pAccounts: 'ربط الحسابات', pWithdraw: 'السحب', pHistory: 'السجل', pReferrals: 'الإحالات', pSettings: 'الإعدادات',
     logout: 'تسجيل خروج', hello: 'أهلًا يا ', welcomeSub: 'دي لوحتك. اربط حساب منصة عشان تبدأ تسترجع عمولتك.', linkNow: 'اربط حساب',
     available: 'الرصيد المتاح', pending: 'قيد المراجعة', withdrawn: 'إجمالي المسحوب', linkedCount: 'حسابات مربوطة',
     monthly: 'الاسترجاع الشهري', last6: 'آخر 6 شهور', byExchange: 'حسب المنصة', recentTx: 'آخر العمليات', viewAll: 'عرض الكل',
@@ -47,7 +47,7 @@ const T = {
     volumeMonthly: 'Monthly volume (USD)', tradeType: 'Trade type', spot: 'Spot', futures: 'Futures', includeTier: 'Include your level bonus',
     calcFees: 'Fees you pay', baseBack: 'Base cashback', tierBonus: 'Level bonus', monthTotal: 'Monthly total', yearTotal: 'Yearly total', compareTitle: 'Compare exchanges at this volume',
     loginActivity: 'Login activity', thisDevice: 'This device', signOutOthers: 'Sign out', tSignedOut: 'Signed out of that device',
-    pRewards: 'Rewards', pSupport: 'Support', new: 'New', notifications: 'Notifications', markRead: 'Mark all read', in48h: 'Within 48h', wdCount: ' withdrawals',
+    pRewards: 'Campaigns', pSupport: 'Customer support', new: 'New', notifications: 'Notifications', markRead: 'Mark all read', in48h: 'Within 48h', wdCount: ' withdrawals',
     yourLevel: 'Your level', cashbackRate: 'extra cashback', nextLevel: '{x} more volume to reach {n}', maxLevel: 'You are at the top level',
     dailyCheck: 'Daily check-in', streak: '{n}-day streak', checkIn: 'Check in (+10 points)', checkedIn: 'Checked in today. Come back tomorrow', day: 'Day',
     quick: 'Shortcuts', qLink: 'Link account', qWithdraw: 'Withdraw', qRewards: 'Rewards', qSupport: 'Contact support',
@@ -60,7 +60,7 @@ const T = {
     open: 'Open', answered: 'Answered', tTicket: 'Ticket sent. We will reply soon', topics: ['Account linking', 'Withdrawal', 'Missing cashback', 'Something else'],
     n1: '$12.40 cashback added from OKX', n2: 'Welcome to TRIDEX!', n3: 'A new Bitget campaign started', nLinked: '{x} link request sent', nWd: '{x} withdrawal requested', ago: 'now',
     tiers: ['Bronze', 'Silver', 'Gold', 'Platinum'],
-    brand: 'TRIDEX', pOverview: 'Overview', pAccounts: 'Linked accounts', pWithdraw: 'Withdraw', pHistory: 'History', pReferrals: 'Referrals', pSettings: 'Settings',
+    brand: 'TRIDEX', pOverview: 'Dashboard', pAccounts: 'Link accounts', pWithdraw: 'Withdraw', pHistory: 'History', pReferrals: 'Referrals', pSettings: 'Settings',
     logout: 'Sign out', hello: 'Welcome, ', welcomeSub: 'This is your dashboard. Link an exchange account to start earning cashback.', linkNow: 'Link account',
     available: 'Available balance', pending: 'Pending review', withdrawn: 'Total withdrawn', linkedCount: 'Linked accounts',
     monthly: 'Monthly cashback', last6: 'Last 6 months', byExchange: 'By exchange', recentTx: 'Recent activity', viewAll: 'View all',
@@ -388,7 +388,8 @@ setInterval(() => {
 }, 4000);
 
 // Calculator inside the dashboard, with level bonus and exchange comparison
-const RATES = { OKX: [45, 0.001, 0.0005], Binance: [30, 0.001, 0.0005], Bybit: [55, 0.001, 0.00055], Bitget: [50, 0.001, 0.0006], 'Gate.io': [40, 0.002, 0.0005], MEXC: [35, 0.0005, 0.0002] };
+// Rates follow the real TRIDEX offers; [cashback %, spot taker fee, futures taker fee].
+const RATES = { Bybit: [55, 0.001, 0.00055], OKX: [50, 0.001, 0.0005], 'Gate.io': [50, 0.002, 0.0005], Binance: [0, 0.001, 0.0005], Bitget: [0, 0.001, 0.0006], MEXC: [0, 0.0005, 0.0002] };
 function tierBonusPct() { return TIERS.reduce((a, tr) => data.volume >= tr[0] ? tr[1] : a, 0); }
 function calcFor(ex, vol, type, withTier) {
   const [rate, spot, fut] = RATES[ex], fee = vol * (type === 'spot' ? spot : fut), base = fee * rate / 100, bonus = withTier ? base * tierBonusPct() / 100 : 0;

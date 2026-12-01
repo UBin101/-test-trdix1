@@ -4,38 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRIDEX</title>
-<meta name="description" content="TRIDEX cashback demo">
+<meta name="description" content="TRIDEX — Cashback · Rewards · Events">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="landing.css?v=8">
 </head>
 <body>
 
 <header class="header">
   <div class="container header-row">
-    <a class="logo" href="#top"><span class="logo-mark">T</span><span data-i18n="brand"></span></a>
+    <a class="logo" href="#top"><span class="logo-mark">T</span><span>TRIDEX</span></a>
     <nav class="nav" id="nav">
       <a href="#exchanges" data-i18n="navExchanges"></a>
+      <a href="#activities" data-i18n="navActivities"></a>
       <a href="#calculator" data-i18n="navCalc"></a>
-      <a href="#campaigns" data-i18n="navCampaigns"></a>
+      <a href="#features" data-i18n="navFeatures"></a>
       <a href="#how" data-i18n="navHow"></a>
-      <a href="#dashboard" data-i18n="navDash"></a>
+      <a href="#patterns" data-i18n="navPatterns"></a>
       <a href="#faq" data-i18n="navFaq"></a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="langToggle" aria-label="Language">EN</button>
-      <button class="icon-btn" id="themeToggle" aria-label="Theme">☀</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Theme"></button>
       <button class="btn btn-ghost hide-sm" data-open="signin" data-i18n="signIn"></button>
       <button class="btn btn-primary" data-open="signup" data-i18n="signUp"></button>
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><span data-icon="menu"></span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
 
+<!-- Hero with workspace preview -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
@@ -44,31 +47,28 @@
       <p class="lead" data-i18n="heroLead"></p>
       <div class="hero-actions">
         <button class="btn btn-primary btn-lg" data-open="signup" data-i18n="heroStart"></button>
-        <a class="btn btn-ghost btn-lg" href="#calculator" data-i18n="heroCalc"></a>
+        <a class="btn btn-ghost btn-lg" href="#how"><span data-i18n="heroHow"></span> ↗</a>
       </div>
       <div class="stats">
-        <div><strong data-count="12480">0</strong><span data-i18n="statUsers"></span></div>
-        <div><strong data-count="384200" data-prefix="$">0</strong><span data-i18n="statPaid"></span></div>
-        <div><strong data-count="6">0</strong><span data-i18n="statPartners"></span></div>
+        <div><strong data-count="3">0</strong><span data-i18n="statLive"></span></div>
+        <div><strong data-count="55" data-suffix="%">0</strong><span data-i18n="statTop"></span></div>
+        <div><strong>48h</strong><span data-i18n="statReview"></span></div>
       </div>
     </div>
-    <div class="hero-card">
-      <div class="hero-card-head"><span data-i18n="available"></span><span class="badge-up">+12.4%</span></div>
-      <div class="hero-balance num">$248.60</div>
-      <div class="mini-chart" aria-hidden="true">
-        <span style="--h:30%"></span><span style="--h:45%"></span><span style="--h:38%"></span><span style="--h:60%"></span>
-        <span style="--h:52%"></span><span style="--h:70%"></span><span style="--h:66%"></span><span style="--h:85%"></span>
-        <span style="--h:78%"></span><span style="--h:95%"></span>
+    <div class="workspace">
+      <div class="ws-head"><span class="eyebrow" data-i18n="wsEyebrow"></span><span class="ws-brand">TRIDEX</span></div>
+      <h2 class="ws-title"><span data-i18n="wsTitle"></span><small data-i18n="wsSub"></small></h2>
+      <div class="ws-grid">
+        <a class="ws-tile" href="#features"><span class="ws-ic" data-icon="link"></span><b data-i18n="wsT1"></b><small data-i18n="wsD1"></small><i>↗</i></a>
+        <a class="ws-tile" href="#features"><span class="ws-ic cyan" data-icon="chart"></span><b data-i18n="wsT2"></b><small data-i18n="wsD2"></small><i>↗</i></a>
+        <a class="ws-tile" href="#activities"><span class="ws-ic violet" data-icon="gift"></span><b data-i18n="wsT3"></b><small data-i18n="wsD3"></small><i>↗</i></a>
+        <a class="ws-tile" href="#calculator"><span class="ws-ic amber" data-icon="calc"></span><b data-i18n="wsT4"></b><small data-i18n="wsD4"></small><i>↗</i></a>
       </div>
-      <ul class="hero-list">
-        <li><span>OKX</span><b class="num">$142.10</b></li>
-        <li><span>Binance</span><b class="num">$71.30</b></li>
-        <li><span>Bybit</span><b class="num">$35.20</b></li>
-      </ul>
     </div>
   </div>
 </section>
 
+<!-- Exchanges -->
 <section class="section" id="exchanges">
   <div class="container">
     <div class="section-head">
@@ -76,58 +76,98 @@
       <h2 data-i18n="exTitle"></h2>
       <p data-i18n="exSub"></p>
     </div>
-    <div class="exchange-grid" id="exchangeGrid"></div>
+    <div class="featured card">
+      <div class="featured-main">
+        <span class="tag-amber" data-i18n="featuredTag"></span>
+        <h3><span data-i18n="tradeWith"></span> <b>Bybit</b>. <span data-i18n="get55"></span></h3>
+        <p class="hint" data-i18n="featuredNote"></p>
+        <div class="countdown-big" id="featuredCd"></div>
+      </div>
+      <a class="btn btn-primary btn-lg" href="https://www.bybit.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="createBybit"></span> ↗</a>
+    </div>
+    <div class="ex-tools">
+      <input id="exSearch" type="search" data-i18n-ph="searchEx">
+      <select id="exSort">
+        <option value="featured" data-i18n="sortFeatured"></option>
+        <option value="rate" data-i18n="sortRate"></option>
+        <option value="az" data-i18n="sortAz"></option>
+      </select>
+      <span class="hint num" id="exCount"></span>
+    </div>
+    <div class="ex-table card">
+      <div class="ex-row ex-headrow"><span data-i18n="colExchange"></span><span data-i18n="colCashback"></span><span data-i18n="colDetails"></span><span data-i18n="colCode"></span><span></span></div>
+      <div id="exList"></div>
+    </div>
+    <p class="hint center" data-i18n="exFoot"></p>
   </div>
 </section>
 
-<section class="section section-alt" id="calculator">
+<!-- Activities -->
+<section class="section section-alt" id="activities">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="actEyebrow"></span>
+      <h2 data-i18n="actTitle"></h2>
+      <p data-i18n="actSub"></p>
+    </div>
+    <div class="seg seg-tabs" id="actTabs">
+      <button type="button" class="on" data-st="all" data-i18n="actAll"></button>
+      <button type="button" data-st="live" data-i18n="actLive"></button>
+      <button type="button" data-st="ended" data-i18n="actEnded"></button>
+    </div>
+    <div class="camp-grid" id="actGrid"></div>
+  </div>
+</section>
+
+<!-- Fee calculator -->
+<section class="section" id="calculator">
   <div class="container calc-grid">
     <div class="section-head start">
       <span class="eyebrow" data-i18n="calcEyebrow"></span>
-      <h2 data-i18n="calcTitle"></h2>
+      <h2><span data-i18n="calcTitle1"></span><br><span class="grad" data-i18n="calcTitle2"></span></h2>
       <p data-i18n="calcSub"></p>
-      <ul class="checks">
-        <li data-i18n="calcCheck1"></li>
-        <li data-i18n="calcCheck2"></li>
-        <li data-i18n="calcCheck3"></li>
-      </ul>
     </div>
     <form class="calc card" id="calcForm">
-      <label><span data-i18n="calcExchange"></span><select id="calcExchange"></select></label>
-      <label><span data-i18n="calcVolume"></span>
-        <input id="calcVolume" type="range" min="1000" max="1000000" step="1000" value="50000">
-        <output class="range-out num" id="calcVolumeOut"></output>
-      </label>
-      <div class="seg" role="radiogroup">
-        <label class="seg-item"><input type="radio" name="calcType" value="spot" checked><span data-i18n="spot"></span></label>
-        <label class="seg-item"><input type="radio" name="calcType" value="futures"><span data-i18n="futures"></span></label>
+      <label><span data-i18n="calcExchange"></span><select id="cEx"></select></label>
+      <div class="two">
+        <label><span data-i18n="calcMarket"></span><select id="cMarket"><option value="spot" data-i18n="spot"></option><option value="futures" data-i18n="futures"></option></select></label>
+        <label><span data-i18n="calcExec"></span><select id="cExec"><option value="maker" data-i18n="maker"></option><option value="taker" data-i18n="taker"></option><option value="mix" data-i18n="mix"></option></select></label>
       </div>
+      <label><span data-i18n="calcVolume"></span><input id="cVol" type="number" min="0" step="any" value="1000" dir="ltr"></label>
       <div class="calc-result">
-        <div><span data-i18n="calcFee"></span><b class="num" id="calcFee">$0</b></div>
-        <div class="hl"><span data-i18n="calcBack"></span><b class="num" id="calcBack">$0</b></div>
-        <div><span data-i18n="calcYear"></span><b class="num" id="calcYear">$0</b></div>
+        <div><span data-i18n="resFees"></span><b class="num" id="rFee"></b></div>
+        <div class="hl"><span id="rBackLabel"></span><b class="num" id="rBack"></b></div>
+        <div><span data-i18n="resNet"></span><b class="num" id="rNet"></b></div>
       </div>
+      <a class="link-sm" id="rSource" target="_blank" rel="noopener noreferrer"><span data-i18n="officialFees"></span> ↗</a>
+      <p class="hint" data-i18n="calcNote"></p>
     </form>
   </div>
 </section>
 
-<section class="section" id="campaigns">
+<!-- Features -->
+<section class="section section-alt" id="features">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow" data-i18n="campEyebrow"></span>
-      <h2 data-i18n="campTitle"></h2>
-      <p data-i18n="campSub"></p>
+      <span class="eyebrow" data-i18n="featEyebrow"></span>
+      <h2 data-i18n="featTitle"></h2>
+      <p data-i18n="featSub"></p>
     </div>
-    <div class="camp-grid" id="campGrid"></div>
+    <div class="sec-grid">
+      <div class="sec card"><div class="sec-icon" data-icon="link"></div><h3 data-i18n="f1T"></h3><p data-i18n="f1D"></p></div>
+      <div class="sec card"><div class="sec-icon cyan" data-icon="gift"></div><h3 data-i18n="f2T"></h3><p data-i18n="f2D"></p></div>
+      <div class="sec card"><div class="sec-icon violet" data-icon="chart"></div><h3 data-i18n="f3T"></h3><p data-i18n="f3D"></p></div>
+      <div class="sec card"><div class="sec-icon amber" data-icon="calc"></div><h3 data-i18n="f4T"></h3><p data-i18n="f4D"></p></div>
+    </div>
   </div>
 </section>
 
-<section class="section section-alt" id="how">
+<!-- How it works -->
+<section class="section" id="how">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-i18n="howEyebrow"></span>
       <h2 data-i18n="howTitle"></h2>
-      <p data-i18n="howSub"></p>
     </div>
     <div class="steps">
       <div class="step card"><span class="step-num">01</span><h3 data-i18n="step1T"></h3><p data-i18n="step1D"></p></div>
@@ -137,93 +177,25 @@
   </div>
 </section>
 
-<section class="section" id="security">
+<!-- Candlestick patterns -->
+<section class="section section-alt" id="patterns">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow" data-i18n="secEyebrow"></span>
-      <h2 data-i18n="secTitle"></h2>
+      <span class="eyebrow" data-i18n="patEyebrow"></span>
+      <h2 data-i18n="patTitle"></h2>
+      <p data-i18n="patSub"></p>
     </div>
-    <div class="sec-grid" id="secGrid"></div>
+    <div class="ex-tools">
+      <input id="patSearch" type="search" data-i18n-ph="patSearch">
+      <div class="seg seg-tabs" id="patTabs"></div>
+    </div>
+    <div class="pat-grid" id="patGrid"></div>
+    <p class="hint center" data-i18n="patNote"></p>
   </div>
 </section>
 
-<section class="section section-alt" id="dashboard">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="dashEyebrow"></span>
-      <h2 data-i18n="dashTitle"></h2>
-      <p data-i18n="dashSub"></p>
-    </div>
-    <div class="dash card">
-      <aside class="dash-side">
-        <div class="dash-user"><span class="avatar">A</span><div><b data-i18n="userName"></b><small data-i18n="memberSince"></small></div></div>
-        <button class="dash-tab active" data-tab="overview" data-i18n="tabOverview"></button>
-        <button class="dash-tab" data-tab="accounts" data-i18n="tabAccounts"></button>
-        <button class="dash-tab" data-tab="withdraw" data-i18n="tabWithdraw"></button>
-        <button class="dash-tab" data-tab="referral" data-i18n="tabReferral"></button>
-        <button class="dash-tab" data-tab="alerts"><span data-i18n="tabAlerts"></span> <span class="dot-count">3</span></button>
-      </aside>
-      <div class="dash-body">
-        <div class="dash-panel active" data-panel="overview">
-          <div class="kpis">
-            <div class="kpi"><span data-i18n="available"></span><b class="num">$248.60</b></div>
-            <div class="kpi"><span data-i18n="pending"></span><b class="num">$31.20</b></div>
-            <div class="kpi"><span data-i18n="withdrawn"></span><b class="num">$1,120.00</b></div>
-          </div>
-          <div class="bars card-inner">
-            <div class="bars-head"><b data-i18n="monthly"></b><small data-i18n="last6"></small></div>
-            <div class="bar-chart" id="barChart"></div>
-          </div>
-          <h4 data-i18n="recentTx"></h4>
-          <div class="table-wrap">
-            <table class="table">
-              <thead><tr><th data-i18n="thDate"></th><th data-i18n="thExchange"></th><th data-i18n="thType"></th><th data-i18n="thAmount"></th></tr></thead>
-              <tbody id="txBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="dash-panel" data-panel="accounts">
-          <div class="linked" id="linkedList"></div>
-          <form class="link-form" id="linkForm">
-            <select id="linkExchange"></select>
-            <input id="linkUid" data-i18n-ph="uidPh" inputmode="numeric" pattern="[0-9]{6,20}" required>
-            <button class="btn btn-primary" data-i18n="link"></button>
-          </form>
-          <p class="hint" data-i18n="uidHint"></p>
-        </div>
-        <div class="dash-panel" data-panel="withdraw">
-          <form class="withdraw" id="withdrawForm">
-            <label><span data-i18n="coin"></span><select><option>USDT</option><option>USDC</option></select></label>
-            <label><span data-i18n="network"></span><select><option>TRC20</option><option>BEP20</option><option>Arbitrum</option></select></label>
-            <label><span data-i18n="wallet"></span><input required data-i18n-ph="walletPh" dir="ltr"></label>
-            <label><span data-i18n="amount"></span><input id="wdAmount" type="number" min="10" max="248.6" step="0.01" required data-i18n-ph="amountPh"></label>
-            <button class="btn btn-primary" data-i18n="requestWd"></button>
-          </form>
-        </div>
-        <div class="dash-panel" data-panel="referral">
-          <p data-i18n="refText"></p>
-          <div class="ref-box"><code id="refLink">https://tridex.example/r/AZZAM26</code><button class="btn btn-ghost" id="copyRef" data-i18n="copy"></button></div>
-          <div class="kpis"><div class="kpi"><span data-i18n="invited"></span><b class="num">14</b></div><div class="kpi"><span data-i18n="refEarn"></span><b class="num">$46.80</b></div></div>
-        </div>
-        <div class="dash-panel" data-panel="alerts">
-          <ul class="alerts" id="alertList"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="reviews">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="revEyebrow"></span>
-      <h2 data-i18n="revTitle"></h2>
-    </div>
-    <div class="rev-grid" id="revGrid"></div>
-  </div>
-</section>
-
-<section class="section section-alt" id="faq">
+<!-- FAQ -->
+<section class="section" id="faq">
   <div class="container narrow">
     <div class="section-head">
       <span class="eyebrow" data-i18n="faqEyebrow"></span>
@@ -233,31 +205,25 @@
   </div>
 </section>
 
+<!-- Final call to action -->
 <section class="cta">
   <div class="container cta-box">
+    <span class="eyebrow" data-i18n="ctaEyebrow"></span>
     <h2 data-i18n="ctaTitle"></h2>
     <p data-i18n="ctaSub"></p>
-    <form class="news" id="newsForm">
-      <input type="email" required data-i18n-ph="emailPh" dir="ltr">
-      <button class="btn btn-primary" data-i18n="notifyMe"></button>
-    </form>
+    <div class="hero-actions center-row">
+      <button class="btn btn-primary btn-lg" data-open="signup" data-i18n="createAccount"></button>
+    </div>
+    <button class="link-btn-lg" data-open="signin" data-i18n="haveAccount"></button>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <a class="logo" href="#top"><span class="logo-mark">T</span><span data-i18n="brand"></span></a>
-      <p class="hint" data-i18n="footAbout"></p>
-    </div>
-    <div><b data-i18n="footProduct"></b><a href="#exchanges" data-i18n="navExchanges"></a><a href="#calculator" data-i18n="navCalc"></a><a href="#campaigns" data-i18n="navCampaigns"></a></div>
-    <div><b data-i18n="footHelp"></b><a href="#faq" data-i18n="navFaq"></a><a href="#how" data-i18n="navHow"></a><a href="#security" data-i18n="secEyebrow"></a></div>
-  </div>
-  <div class="container footer-row">
-    <span data-i18n="copyright"></span>
-    <span data-i18n="risk"></span>
+  <div class="container footer-row footer-simple">
+    <div><a class="logo" href="#top"><span class="logo-mark">T</span><span>TRIDEX</span></a><p class="hint" data-i18n="heroPill"></p></div>
+    <div class="footer-links"><a href="#faq" data-i18n="support"></a><a href="mailto:support@tridex.online" data-i18n="contact"></a><span>© 2026 TRIDEX</span></div>
   </div>
 </footer>
 
@@ -273,12 +239,13 @@
       <label><span data-i18n="password"></span><input name="password" type="password" minlength="8" required autocomplete="current-password" dir="ltr"></label>
       <button class="btn btn-primary btn-block" id="authSubmit"></button>
     </form>
+    <button class="link-btn-lg" id="authSwitch"></button>
     <p class="hint center" data-i18n="authHint"></p>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
