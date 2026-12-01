@@ -222,7 +222,7 @@ function renderExchanges() {
     const live = e.rate !== null;
     return `<details class="ex-item ${live ? '' : 'muted'}">
       <summary class="ex-row">
-        <span class="ex-name"><span class="ex-logo">${e.name[0]}</span><span><b>${e.name}</b><small class="hint">${t(e.featured ? 'featured' : 'partner')}</small></span></span>
+        <span class="ex-name"><span class="ex-logo-svg">${EX_LOGOS[e.name]||e.name[0]}</span><span><b>${e.name}</b><small class="hint">${t(e.featured ? 'featured' : 'partner')}</small></span></span>
         <span class="ex-rate-cell">${live ? `<b class="num">${e.rate}%</b><small class="hint">${t('ofFees')}</small>` : `<b>—</b><small class="hint">${t('tbc')}</small>`}</span>
         <span class="hint ex-detail-short">${t(live ? 'detailsLive' : 'detailsSoon').split('.')[0]}.</span>
         <span>${live ? `<button type="button" class="code-btn num" data-code="${e.code}">${e.code} <span data-icon="copy"></span></button>` : '<span class="hint">—</span>'}</span>
@@ -342,16 +342,19 @@ langMenu.addEventListener('click', e => {
 
 // ---------- Exchanges mega menu ----------
 let megaPanel = 'crypto';
+
+// Exchange logos — defined globally so both the table and the dropdown can use them.
+const EX_LOGOS = {
+  'Bybit': '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#F7A600"/><path fill="#1A1A1A" d="M18.3 7.9H8.1L5 13.2l3.1 5.4h7L18.3 7.9zM15 16.1H9.6l-2.3-4 2.3-4H15l2.3 4-2.3 4z"/></svg>',
+  'OKX': '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#000"/><g fill="#fff"><rect x="6" y="6" width="6" height="6" rx="1"/><rect x="14" y="6" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/><rect x="6" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></g></svg>',
+  'Binance': '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#F0B90B"/><path fill="#fff" d="M12 5l1.9 1.9-5.9 5.9L6.1 11 12 5zM5 12l1.9-1.9 1.9 1.9L6.9 13.9 5 12zm7 7-1.9-1.9 5.9-5.9 1.9 1.9L12 19zm7-7-1.9 1.9-1.9-1.9 1.9-1.9L19 12zm-4.1-4.1-2.9 2.9-2.9-2.9 2.9-2.9 2.9 2.9z"/></svg>',
+  'Bitget': '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#00CDD7"/><path fill="#fff" d="M12 4a8 8 0 1 0 0 16A8 8 0 0 0 12 4zm0 2.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm0 2 1.4 2.9-3-1 3-.5-1.4 2.9-.5-2.2L14 15h-4l2.5-2.5-.5 2.2z"/></svg>',
+  'Gate.io': '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#2354E6"/><path fill="#fff" d="M12 4C7.6 4 4 7.6 4 12s3.6 8 8 8h8v-8h-4v4h-4a4 4 0 1 1 0-8h4V4h-4z"/></svg>',
+  'MEXC': '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1972E2"/><path fill="#fff" d="M5 7h3l4 6 4-6h3L12 17 5 7zm0 10h3V13l-3-4v8zm11 0h3v-8l-3 4v4z"/></svg>'
+};
+
 function renderMega() {
   const p = $('#megaPanel');
-  const EX_LOGOS = {
-  Bybit:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#F7A600"/><path d="M6 24.5V11.5l5 2.9v7.2l3.5 2v-5.1l5 2.9V24l-5 3-3.5-2v.5zm18-10V8l5 2.9v18.6l-5 3-5-3V17z" fill="#fff"/></svg>',
-  OKX: '<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#000"/><rect x="8" y="8" width="7" height="7" rx="1" fill="#fff"/><rect x="14.5" y="14.5" width="7" height="7" rx="1" fill="#fff"/><rect x="21" y="8" width="7" height="7" rx="1" fill="#fff"/><rect x="8" y="21" width="7" height="7" rx="1" fill="#fff"/><rect x="21" y="21" width="7" height="7" rx="1" fill="#fff"/></svg>',
-  Binance:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#F0B90B"/><path d="M18 7.5 20.9 10.4 13.5 17.8 10.6 14.9zm4.5 4.5 2.9 2.9-2.9 2.9-2.9-2.9zm-4.5 4.5 2.9 2.9-7.4 7.4-2.9-2.9zm7.4 0 2.9 2.9-7.4 7.4-2.9-2.9zm-7.4 7.4 2.9 2.9-2.9 2.9-2.9-2.9z" fill="#fff"/></svg>',
-  Bitget:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#00CDD7"/><path d="M18 8c5.5 0 10 4.5 10 10s-4.5 10-10 10S8 23.5 8 18 12.5 8 18 8zm0 4a6 6 0 1 0 0 12A6 6 0 0 0 18 12zm0 2 2.4 4.9-5.1-1.5h5.4L15.6 18.9z" fill="#fff"/></svg>',
-  'Gate.io':'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#2354E6"/><path d="M18 8C12.5 8 8 12.5 8 18s4.5 10 10 10h10V18h-5v5h-5a5 5 0 1 1 0-10h5V8z" fill="#fff"/></svg>',
-  MEXC:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#1972E2"/><path d="M9 10h4l5 7.5L23 10h4L18 24zm0 16h4v-4l-4-6zm14 0h4l-4-6z" fill="#fff"/></svg>'
-};
 const tile = name => `<span class="mx-logo mx-ex">${EX_LOGOS[name] || name.slice(0,2).toUpperCase()}</span>`;
   if (megaPanel === 'crypto' || megaPanel === 'promo') {
     const list = megaPanel === 'promo' ? EXCHANGES.filter(e => e.rate) : EXCHANGES;
