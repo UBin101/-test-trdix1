@@ -333,11 +333,40 @@ function applyLang() {
   if (!$('#modal').hidden) openModal($('#modal').dataset.kind);
   applyAuthState();
 }
-const langMenu = $('#langDrop .lang-menu');
-$('#langBtn').addEventListener('click', e => { e.stopPropagation(); langMenu.hidden = !langMenu.hidden; $('#langBtn').setAttribute('aria-expanded', String(!langMenu.hidden)); });
+const LANG_LIST = [
+  { code: "en", name: "English", flag: "🇬🇧" },
+  { code: "ar", name: "العربية", flag: "🇸🇦" },
+  { code: "ru", name: "Русский", flag: "🇷🇺" },
+  { code: "vi", name: "Tiếng Việt", flag: "🇻🇳" },
+  { code: "tr", name: "Türkçe", flag: "🇹🇷" },
+  { code: "id", name: "Bahasa Indonesia", flag: "🇮🇩" },
+  { code: "ko", name: "한국어", flag: "🇰🇷" },
+  { code: "th", name: "ไทย", flag: "🇹🇭" },
+  { code: "ja", name: "日本語", flag: "🇯🇵" },
+  { code: "ms", name: "Bahasa Melayu", flag: "🇲🇾" },
+  { code: "pt", name: "Português", flag: "🇵🇹" },
+  { code: "uz", name: "O'zbekcha", flag: "🇺🇿" },
+  { code: "hi", name: "हिन्दी", flag: "🇮🇳" },
+  { code: "ur", name: "اردو", flag: "🇵🇰" },
+  { code: "bn", name: "বাংলা", flag: "🇧🇩" },
+  { code: "am", name: "አማርኛ", flag: "🇪🇹" }
+];
+const langMenu = document.querySelector('#langDrop .lang-menu');
+function buildLangMenu() {
+  langMenu.innerHTML = LANG_LIST.map(l =>
+    `<button type="button" data-lang="${l.code}" class="${l.code === lang ? 'on' : ''}"><span class="flag-em">${l.flag}</span>${l.name}</button>`
+  ).join('');
+}
+$('#langBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  buildLangMenu();
+  langMenu.hidden = !langMenu.hidden;
+  $('#langBtn').setAttribute('aria-expanded', String(!langMenu.hidden));
+});
 langMenu.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (!b) return;
-  lang = b.dataset.lang; store.set('tdx-lang', lang); langMenu.hidden = true; applyLang();
+  lang = b.dataset.lang; store.set('tdx-lang', lang); langMenu.hidden = true;
+  applyLang(); buildLangMenu();
 });
 
 // ---------- Exchanges mega menu ----------
