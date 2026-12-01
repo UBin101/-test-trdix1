@@ -347,6 +347,7 @@ function applyAuthState() {
   });
 }
 if (location.hash === '#signup' && !signedIn()) setTimeout(() => openModal('signup'), 50);
+addEventListener('hashchange', () => { if (location.hash === '#signup' && !signedIn()) openModal('signup'); });
 
 // Mobile menu and back-to-top
 $('#menuToggle').addEventListener('click', () => $('#nav').classList.toggle('open'));
