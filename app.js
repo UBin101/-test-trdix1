@@ -45,8 +45,8 @@ const T = {
     name: 'الاسم', email: 'البريد الإلكتروني', password: 'كلمة السر',
     authHint: 'نسخة تجريبية: الاسم والإيميل بيتحفظوا في متصفحك بس، وكلمة السر مش بتتحفظ.',
     signupTitle: 'إنشاء حساب جديد', signinTitle: 'تسجيل الدخول', createBtn: 'إنشاء الحساب', loginBtn: 'دخول', toSignin: 'عندك حساب؟ سجّل دخول', toSignup: 'معندكش حساب؟ أنشئ واحد',
-    mCrypto: 'منصات الكريبتو', mCryptoD: 'كل منصات استرداد العمولة', mActsD: 'حملات ومسابقات المنصات', mTools: 'الأدوات', mToolsD: 'الحاسبة ونماذج الشموع', mPromo: 'العروض', mPromoD: 'عروض مميزة من الشركاء',
-    allEx: 'كل منصات الاسترداد', allActs: 'كل الأنشطة', searchAll: 'دوّر على منصة أو نشاط أو أداة', noResults: 'مفيش نتايج', grpEx: 'المنصات', grpAct: 'الأنشطة', grpTool: 'الأدوات', grpPat: 'نماذج الشموع',
+    mCrypto: 'الكريبتو', mCryptoD: 'كل منصات استرداد العمولة', mVip: 'برنامج VIP', mVipD: 'مزايا لكبار المتداولين', vipTitle: 'مستويات VIP', vipNote: 'نسبة إضافية فوق استرداد المنصة حسب حجم تداولك الشهري.', vipJoin: 'اعرف مستواك', tiers: ['برونزي', 'فضي', 'ذهبي', 'بلاتيني'], mActsD: 'حملات ومسابقات المنصات', mTools: 'الأدوات', mToolsD: 'الحاسبة ونماذج الشموع', mPromo: 'العروض', mPromoD: 'عروض مميزة من الشركاء',
+    allEx: 'كل منصات استرداد الكريبتو', allActs: 'كل الأنشطة', searchAll: 'دوّر على منصة أو نشاط أو أداة', noResults: 'مفيش نتايج', grpEx: 'المنصات', grpAct: 'الأنشطة', grpTool: 'الأدوات', grpPat: 'نماذج الشموع',
     myDash: 'لوحتي', tCopied: 'اتنسخ الكود', tCopyFail: 'انسخ الكود بإيدك', days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية'
   },
   en: {
@@ -90,7 +90,7 @@ const T = {
     name: 'Name', email: 'Email', password: 'Password',
     authHint: 'Demo: your name and email stay in this browser only. The password is not saved.',
     signupTitle: 'Create an account', signinTitle: 'Log in', createBtn: 'Create account', loginBtn: 'Log in', toSignin: 'Already have an account? Log in', toSignup: 'No account? Create one',
-    mCrypto: 'Crypto', mCryptoD: 'All crypto cashback exchanges', mActsD: 'Exchange campaigns and contests', mTools: 'Tools', mToolsD: 'Fee calculator and patterns', mPromo: 'Promotions', mPromoD: 'Featured partner offers',
+    mCrypto: 'Crypto', mCryptoD: 'All crypto cashback exchanges', mVip: 'VIP Program', mVipD: 'Perks for high-volume traders', vipTitle: 'VIP levels', vipNote: 'Extra cashback on top of the exchange rate, based on your monthly volume.', vipJoin: 'See your level', tiers: ['Bronze', 'Silver', 'Gold', 'Platinum'], mActsD: 'Exchange campaigns and contests', mTools: 'Tools', mToolsD: 'Fee calculator and patterns', mPromo: 'Promotions', mPromoD: 'Featured partner offers',
     allEx: 'All crypto cashback exchanges', allActs: 'All activities', searchAll: 'Search exchanges, activities or tools', noResults: 'No results', grpEx: 'Exchanges', grpAct: 'Activities', grpTool: 'Tools', grpPat: 'Candlestick patterns',
     myDash: 'My dashboard', tCopied: 'Code copied', tCopyFail: 'Please copy the code manually', days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds'
   }
@@ -185,6 +185,7 @@ const ICONS = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   coin: '<circle cx="12" cy="12" r="9"/><path d="M9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9M9 8v8M11 6v2M11 16v2"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z"/>',
+  diamond: '<path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/>',
   candle: '<path d="M7 3v4M7 15v6M17 3v6M17 17v4"/><rect x="5" y="7" width="4" height="8" rx="1"/><rect x="15" y="9" width="4" height="8" rx="1"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   ext: '<path d="M7 17 17 7M8 7h9v9"/>',
@@ -343,22 +344,23 @@ langMenu.addEventListener('click', e => {
 let megaPanel = 'crypto';
 function renderMega() {
   const p = $('#megaPanel');
+  const tile = name => `<span class="mx-logo mx-${name.toLowerCase().replace(/[^a-z]/g, '')}">${name.slice(0, 2).toUpperCase()}</span>`;
   if (megaPanel === 'crypto' || megaPanel === 'promo') {
     const list = megaPanel === 'promo' ? EXCHANGES.filter(e => e.rate) : EXCHANGES;
     p.innerHTML = `<small class="mega-title">${t(megaPanel === 'promo' ? 'mPromo' : 'mCrypto')}</small>
-      <div class="mega-grid">${list.map(e => `<a href="#exchanges" class="mega-ex" data-ex="${e.name}"><span class="mx-logo">${e.name[0]}</span><span>${e.name}</span>${e.rate ? `<em class="num">${e.rate}%</em>` : `<em class="soon">${t('soon')}</em>`}</a>`).join('')}</div>
+      <div class="mega-grid">${list.map(e => `<a href="#exchanges" class="mega-ex" data-ex="${e.name}">${tile(e.name)}<span class="mx-name">${e.name}${megaPanel === 'promo' ? `<small class="num">${e.rate}%</small>` : ''}</span></a>`).join('')}</div>
       <a href="#exchanges" class="mega-all">${t('allEx')} <span data-icon="arrow"></span></a>`;
   } else if (megaPanel === 'acts') {
     const live = ACTIVITIES.filter(a => a.end > Date.now());
     p.innerHTML = `<small class="mega-title">${t('navActivities')}</small>
-      <div class="mega-list">${live.map(a => `<a href="#activities" class="mega-row"><span class="mx-logo">${a.ex[0]}</span><span><b class="num">${esc(a.title)}</b><small class="hint">${a.ex} · <span class="num">${num(a.pool, 0)} ${a.cur}</span></small></span></a>`).join('')}</div>
+      <div class="mega-list">${live.map(a => `<a href="#activities" class="mega-row">${tile(a.ex)}<span><b class="num">${esc(a.title)}</b><small class="hint">${a.ex} · <span class="num">${num(a.pool, 0)} ${a.cur}</span></small></span></a>`).join('')}</div>
       <a href="#activities" class="mega-all">${t('allActs')} <span data-icon="arrow"></span></a>`;
   } else {
-    p.innerHTML = `<small class="mega-title">${t('mTools')}</small>
-      <div class="mega-list">
-        <a href="#calculator" class="mega-row"><span class="mx-logo" data-icon="calc"></span><span><b>${t('navCalc')}</b><small class="hint">${t('wsD4')}</small></span></a>
-        <a href="#patterns" class="mega-row"><span class="mx-logo" data-icon="candle"></span><span><b>${t('navPatterns')}</b><small class="hint">${t('patSub')}</small></span></a>
-      </div>`;
+    const levels = [[0, 0, '$0'], [1, 5, '$25K'], [2, 10, '$100K'], [3, 15, '$500K']];
+    p.innerHTML = `<small class="mega-title">${t('vipTitle')}</small>
+      <div class="mega-list">${levels.map(([i, pct, vol]) => `<div class="mega-row vip-row"><span class="vip-badge vip-${i}" data-icon="diamond"></span><span><b>${t('tiers')[i]}</b><small class="hint num">≥ ${vol} / 30d</small></span><em class="num">+${pct}%</em></div>`).join('')}</div>
+      <small class="hint">${t('vipNote')}</small>
+      <button type="button" class="mega-all" data-open="signup">${t('vipJoin')} <span data-icon="arrow"></span></button>`;
   }
   $$('.mega-cat').forEach(b => b.classList.toggle('on', b.dataset.panel === megaPanel));
   paintIcons(p);
