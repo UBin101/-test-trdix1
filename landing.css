@@ -238,15 +238,15 @@ html[lang="ar"] .mega-title{letter-spacing:0;font-size:.82rem}
 .mega-grid{gap:6px 18px}
 .mega-ex{padding:7px 6px;font-weight:600;font-size:.98rem}
 .mx-name small{display:block;font-size:.75rem;color:var(--primary);font-weight:700}
-.mx-logo{width:30px;height:30px;border-radius:8px;font-size:.72rem;letter-spacing:.02em;color:#fff;border:0;background:linear-gradient(135deg,var(--primary),var(--primary-2))}
+
 /* Each exchange gets its own shade from the TRIDEX palette, not the brand colors */
-.mx-okx{background:#0a0a0a;border:1px solid var(--line)}
-.mx-bybit{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
-.mx-binance{background:linear-gradient(135deg,#6366f1,#a855f7)}
-.mx-bitget{background:linear-gradient(135deg,#0891b2,#22d3ee)}
-.mx-gateio{background:linear-gradient(135deg,#3730a3,#6366f1)}
-.mx-mexc{background:linear-gradient(135deg,#7c3aed,#c084fc)}
-[data-theme="light"] .mx-okx{background:#0a0a0a;color:#fff}
+
+
+
+
+
+
+
 .vip-row{cursor:default}
 .vip-row em{margin-inline-start:auto;font-style:normal;font-weight:800;color:var(--primary)}
 .vip-badge{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}
@@ -254,3 +254,6 @@ html[lang="ar"] .mega-title{letter-spacing:0;font-size:.82rem}
 .vip-0{background:#7c5b3b}.vip-1{background:#6b7280}.vip-2{background:#b7791f}.vip-3{background:linear-gradient(135deg,var(--primary),var(--primary-2))}
 button.mega-all{background:none;border:0;cursor:pointer;font:inherit;font-weight:700;align-self:flex-start}
 .mega{background:var(--surface)}
+
+.mx-logo.mx-ex{width:36px;height:36px;border-radius:10px;overflow:hidden;padding:0;background:none;border:none;color:inherit}
+.mx-logo.mx-ex svg{display:block;width:36px;height:36px}

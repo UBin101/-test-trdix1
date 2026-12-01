@@ -344,7 +344,15 @@ langMenu.addEventListener('click', e => {
 let megaPanel = 'crypto';
 function renderMega() {
   const p = $('#megaPanel');
-  const tile = name => `<span class="mx-logo mx-${name.toLowerCase().replace(/[^a-z]/g, '')}">${name.slice(0, 2).toUpperCase()}</span>`;
+  const EX_LOGOS = {
+  Bybit:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#F7A600"/><path d="M6 24.5V11.5l5 2.9v7.2l3.5 2v-5.1l5 2.9V24l-5 3-3.5-2v.5zm18-10V8l5 2.9v18.6l-5 3-5-3V17z" fill="#fff"/></svg>',
+  OKX: '<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#000"/><rect x="8" y="8" width="7" height="7" rx="1" fill="#fff"/><rect x="14.5" y="14.5" width="7" height="7" rx="1" fill="#fff"/><rect x="21" y="8" width="7" height="7" rx="1" fill="#fff"/><rect x="8" y="21" width="7" height="7" rx="1" fill="#fff"/><rect x="21" y="21" width="7" height="7" rx="1" fill="#fff"/></svg>',
+  Binance:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#F0B90B"/><path d="M18 7.5 20.9 10.4 13.5 17.8 10.6 14.9zm4.5 4.5 2.9 2.9-2.9 2.9-2.9-2.9zm-4.5 4.5 2.9 2.9-7.4 7.4-2.9-2.9zm7.4 0 2.9 2.9-7.4 7.4-2.9-2.9zm-7.4 7.4 2.9 2.9-2.9 2.9-2.9-2.9z" fill="#fff"/></svg>',
+  Bitget:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#00CDD7"/><path d="M18 8c5.5 0 10 4.5 10 10s-4.5 10-10 10S8 23.5 8 18 12.5 8 18 8zm0 4a6 6 0 1 0 0 12A6 6 0 0 0 18 12zm0 2 2.4 4.9-5.1-1.5h5.4L15.6 18.9z" fill="#fff"/></svg>',
+  'Gate.io':'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#2354E6"/><path d="M18 8C12.5 8 8 12.5 8 18s4.5 10 10 10h10V18h-5v5h-5a5 5 0 1 1 0-10h5V8z" fill="#fff"/></svg>',
+  MEXC:'<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#1972E2"/><path d="M9 10h4l5 7.5L23 10h4L18 24zm0 16h4v-4l-4-6zm14 0h4l-4-6z" fill="#fff"/></svg>'
+};
+const tile = name => `<span class="mx-logo mx-ex">${EX_LOGOS[name] || name.slice(0,2).toUpperCase()}</span>`;
   if (megaPanel === 'crypto' || megaPanel === 'promo') {
     const list = megaPanel === 'promo' ? EXCHANGES.filter(e => e.rate) : EXCHANGES;
     p.innerHTML = `<small class="mega-title">${t(megaPanel === 'promo' ? 'mPromo' : 'mCrypto')}</small>
