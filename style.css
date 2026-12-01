@@ -21,19 +21,12 @@ body{margin:0;font-family:"Cairo",system-ui,sans-serif;background:var(--bg);colo
 html[lang="en"] body{font-family:"Inter",system-ui,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
-.container{width:min(1160px,92%);margin-inline:auto}
+.container{width:min(1440px,94%);margin-inline:auto}
 .narrow{width:min(800px,92%)}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .grad{background:linear-gradient(90deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-.demo-bar{background:var(--amber);color:#1f1300;text-align:center;font-size:.82rem;font-weight:700;padding:5px 12px}
 
-.ticker{background:var(--bg-alt);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:.85rem;direction:ltr}
-.ticker-track{display:inline-flex;gap:36px;padding:7px 0;animation:scroll 40s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.tick b{margin-inline:6px}
-.tick .up{color:var(--good)}.tick .down{color:var(--bad)}
-@keyframes scroll{to{transform:translateX(-50%)}}
 
 .header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .header-row{display:flex;align-items:center;gap:22px;height:68px}
@@ -43,7 +36,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a{color:var(--sub);font-weight:600;font-size:.95rem}
 .nav a:hover{color:var(--primary)}
 .header-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;padding:0 10px;cursor:pointer;font-weight:700}
+.icon-btn{display:inline-grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;padding:0 10px;cursor:pointer;font-weight:700}
 .icon-btn:hover{border-color:var(--primary)}
 .menu-toggle{display:none}
 
@@ -59,7 +52,7 @@ button,input,select{font:inherit;color:inherit}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .card-inner{background:var(--raised);border-radius:12px;padding:16px}
 
-.hero{padding:76px 0 64px;background:radial-gradient(700px 380px at 15% 0%,color-mix(in srgb,var(--primary) 16%,transparent),transparent 70%),radial-gradient(600px 300px at 90% 20%,color-mix(in srgb,var(--primary-2) 12%,transparent),transparent 70%)}
+.hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:60px 0;background:radial-gradient(700px 380px at 15% 0%,color-mix(in srgb,var(--primary) 16%,transparent),transparent 70%),radial-gradient(600px 300px at 90% 20%,color-mix(in srgb,var(--primary-2) 12%,transparent),transparent 70%)}
 .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
 .pill,.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:700;font-size:.85rem}
 h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.25;margin:18px 0}

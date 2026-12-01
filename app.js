@@ -138,7 +138,6 @@ const alerts = [
   { ar: 'مسابقة جديدة على Bitget بدأت', en: 'A new Bitget contest has started', t: '2d' }
 ];
 const linked = [{ ex: 'OKX', uid: '835449167911924693', ok: true }, { ex: 'Bybit', uid: '104882913', ok: false }];
-const coins = [['BTC', 96420], ['ETH', 3610], ['SOL', 238], ['BNB', 712], ['XRP', 2.31], ['OKB', 54.2], ['DOGE', 0.41], ['TON', 6.12]];
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -249,7 +248,9 @@ $('#langToggle').addEventListener('click', () => {
 // Theme
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  $('#themeToggle').textContent = theme === 'dark' ? '☀' : '☾';
+  const sun = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const moon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+  $('#themeToggle').innerHTML = theme === 'dark' ? sun : moon;
 }
 let theme = store.get('tdx-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 applyTheme(theme);
@@ -258,18 +259,6 @@ $('#themeToggle').addEventListener('click', () => {
   store.set('tdx-theme', theme);
   applyTheme(theme);
 });
-
-// Price ticker with small random moves
-function renderTicker() {
-  const items = coins.map(([sym, p]) => {
-    const ch = (Math.random() * 6 - 3);
-    const price = p * (1 + ch / 100);
-    return `<span class="tick"><b>${sym}</b>${money(price, price < 10 ? 3 : 2)}<span class="${ch >= 0 ? 'up' : 'down'}"> ${ch >= 0 ? '▲' : '▼'} ${Math.abs(ch).toFixed(2)}%</span></span>`;
-  }).join('');
-  $('#ticker').innerHTML = items + items; // doubled so the scroll loops seamlessly
-}
-renderTicker();
-setInterval(renderTicker, 8000);
 
 // Calculator
 function calc() {
