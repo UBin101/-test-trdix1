@@ -257,3 +257,5 @@ button.mega-all{background:none;border:0;cursor:pointer;font:inherit;font-weight
 
 .mx-logo.mx-ex{width:36px;height:36px;border-radius:10px;overflow:hidden;padding:0;background:none;border:none;color:inherit}
 .mx-logo.mx-ex svg{display:block;width:36px;height:36px}
+.ex-logo-svg{flex:none;width:36px;height:36px;border-radius:10px;overflow:hidden;display:block}
+.ex-logo-svg svg{width:36px;height:36px;display:block}
