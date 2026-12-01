@@ -5,6 +5,11 @@
 
 const T = {
   ar: {
+    pMarkets: 'الأسواق', pCalculator: 'الحاسبة', all: 'الكل', favorites: 'المفضلة', gainers: 'الأكثر صعودًا', searchCoin: 'دوّر على عملة', coinCol: 'العملة', price: 'السعر', change24: 'تغيّر 24 ساعة', last7: 'آخر 7 أيام', volume: 'حجم التداول',
+    mktNote: 'الأسعار وهمية للعرض، وبتتحدث كل كام ثانية.', noFav: 'اضغط النجمة جنب أي عملة عشان تضيفها للمفضلة.',
+    volumeMonthly: 'حجم التداول الشهري (دولار)', tradeType: 'نوع التداول', spot: 'فوري', futures: 'عقود', includeTier: 'احسب مكافأة مستواك',
+    calcFees: 'الرسوم اللي بتدفعها', baseBack: 'الاسترجاع الأساسي', tierBonus: 'مكافأة المستوى', monthTotal: 'إجمالي الشهر', yearTotal: 'إجمالي السنة', compareTitle: 'مقارنة المنصات بنفس الحجم',
+    loginActivity: 'نشاط تسجيل الدخول', thisDevice: 'الجهاز ده', signOutOthers: 'خروج', tSignedOut: 'اتسجل الخروج من الجهاز',
     pRewards: 'المكافآت', pSupport: 'الدعم', new: 'جديد', notifications: 'الإشعارات', markRead: 'تحديد الكل كمقروء', in48h: 'خلال 48 ساعة', wdCount: ' طلب سحب',
     yourLevel: 'مستواك', cashbackRate: 'نسبة استرجاع إضافية', nextLevel: 'فاضل {x} تداول للمستوى {n}', maxLevel: 'إنت في أعلى مستوى',
     dailyCheck: 'تسجيل الحضور اليومي', streak: 'سلسلة {n} يوم', checkIn: 'سجّل حضورك (+10 نقاط)', checkedIn: 'سجّلت النهارده، تعالى بكره', day: 'يوم',
@@ -37,6 +42,11 @@ const T = {
     countries: ['مصر', 'السعودية', 'الإمارات', 'الكويت', 'الأردن', 'المغرب', 'أخرى']
   },
   en: {
+    pMarkets: 'Markets', pCalculator: 'Calculator', all: 'All', favorites: 'Favorites', gainers: 'Top gainers', searchCoin: 'Search coin', coinCol: 'Coin', price: 'Price', change24: '24h change', last7: 'Last 7 days', volume: 'Volume',
+    mktNote: 'Prices are fake for the demo and refresh every few seconds.', noFav: 'Tap the star next to a coin to add it to favorites.',
+    volumeMonthly: 'Monthly volume (USD)', tradeType: 'Trade type', spot: 'Spot', futures: 'Futures', includeTier: 'Include your level bonus',
+    calcFees: 'Fees you pay', baseBack: 'Base cashback', tierBonus: 'Level bonus', monthTotal: 'Monthly total', yearTotal: 'Yearly total', compareTitle: 'Compare exchanges at this volume',
+    loginActivity: 'Login activity', thisDevice: 'This device', signOutOthers: 'Sign out', tSignedOut: 'Signed out of that device',
     pRewards: 'Rewards', pSupport: 'Support', new: 'New', notifications: 'Notifications', markRead: 'Mark all read', in48h: 'Within 48h', wdCount: ' withdrawals',
     yourLevel: 'Your level', cashbackRate: 'extra cashback', nextLevel: '{x} more volume to reach {n}', maxLevel: 'You are at the top level',
     dailyCheck: 'Daily check-in', streak: '{n}-day streak', checkIn: 'Check in (+10 points)', checkedIn: 'Checked in today. Come back tomorrow', day: 'Day',
@@ -197,6 +207,10 @@ const ICON_PATHS = {
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
   logout: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  calc: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h8"/>',
+  monitor: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/>',
@@ -336,8 +350,77 @@ $('#exportCsv').addEventListener('click', () => {
 });
 $('#fSearch').addEventListener('input', () => renderHistory());
 
+// Markets: fake prices that drift a little every few seconds
+const COINS = [['BTC', 'Bitcoin', 96420, 4.1e10], ['ETH', 'Ethereum', 3610, 1.9e10], ['SOL', 'Solana', 238, 4.2e9], ['BNB', 'BNB', 712, 2.1e9], ['XRP', 'XRP', 2.31, 6.8e9], ['OKB', 'OKB', 54.2, 3.1e8], ['DOGE', 'Dogecoin', 0.41, 3.9e9], ['TON', 'Toncoin', 6.12, 5.2e8], ['ADA', 'Cardano', 1.04, 1.4e9], ['AVAX', 'Avalanche', 48.7, 9.1e8]];
+const mkt = COINS.map(([s, n, p, v]) => ({ s, n, p, v, ch: Math.random() * 10 - 4, spark: Array.from({ length: 7 }, () => p * (0.92 + Math.random() * 0.16)) }));
+let mktTab = 'all';
+const fmtPrice = p => '$' + p.toLocaleString('en-US', { minimumFractionDigits: p < 10 ? 3 : 2, maximumFractionDigits: p < 10 ? 3 : 2 });
+const fmtBig = v => '$' + (v >= 1e9 ? (v / 1e9).toFixed(1) + 'B' : (v / 1e6).toFixed(0) + 'M');
+function spark(vals, up) {
+  const mn = Math.min(...vals), mx = Math.max(...vals), d = vals.map((v, i) => (i ? 'L' : 'M') + (i * 100 / 6).toFixed(1) + ' ' + (28 - (v - mn) / (mx - mn || 1) * 24).toFixed(1)).join(' ');
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="var(--${up ? 'good' : 'bad'})" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderMarkets() {
+  data.favs = data.favs || ['BTC', 'ETH'];
+  const q = ($('#mktSearch').value || '').trim().toLowerCase();
+  let rows = mkt.filter(c => !q || (c.s + ' ' + c.n).toLowerCase().includes(q));
+  if (mktTab === 'fav') rows = rows.filter(c => data.favs.includes(c.s));
+  if (mktTab === 'gainers') rows = rows.slice().sort((a, b) => b.ch - a.ch).slice(0, 5);
+  $('#mktBody').innerHTML = rows.map(c => `<tr>
+    <td><button class="star ${data.favs.includes(c.s) ? 'on' : ''}" data-fav="${c.s}" aria-label="favorite">${icon('star')}</button></td>
+    <td><div class="coin"><span class="coin-ic">${c.s[0]}</span><div><b>${c.s}</b><small class="hint">${c.n}</small></div></div></td>
+    <td><b class="num">${fmtPrice(c.p)}</b></td>
+    <td><span class="chip ${c.ch >= 0 ? 'up' : 'down'} num">${c.ch >= 0 ? '+' : ''}${c.ch.toFixed(2)}%</span></td>
+    <td>${spark(c.spark, c.ch >= 0)}</td>
+    <td class="num">${fmtBig(c.v)}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">${t(mktTab === 'fav' ? 'noFav' : 'noTickets').replace(t('noTickets'), '—')}</td></tr>`;
+  $$('#mktTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === mktTab));
+}
+$('#mktTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { mktTab = b.dataset.tab; renderMarkets(); } });
+$('#mktSearch').addEventListener('input', renderMarkets);
+$('#mktBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-fav]'); if (!b) return;
+  const s = b.dataset.fav; data.favs = data.favs.includes(s) ? data.favs.filter(x => x !== s) : [...data.favs, s];
+  save(); renderMarkets();
+});
+setInterval(() => {
+  mkt.forEach(c => { const m = (Math.random() - 0.5) * 0.006; c.p *= 1 + m; c.ch += m * 100; c.spark = [...c.spark.slice(1), c.p]; });
+  if ($('.page[data-page="markets"]').classList.contains('active')) renderMarkets();
+}, 4000);
+
+// Calculator inside the dashboard, with level bonus and exchange comparison
+const RATES = { OKX: [45, 0.001, 0.0005], Binance: [30, 0.001, 0.0005], Bybit: [55, 0.001, 0.00055], Bitget: [50, 0.001, 0.0006], 'Gate.io': [40, 0.002, 0.0005], MEXC: [35, 0.0005, 0.0002] };
+function tierBonusPct() { return TIERS.reduce((a, tr) => data.volume >= tr[0] ? tr[1] : a, 0); }
+function calcFor(ex, vol, type, withTier) {
+  const [rate, spot, fut] = RATES[ex], fee = vol * (type === 'spot' ? spot : fut), base = fee * rate / 100, bonus = withTier ? base * tierBonusPct() / 100 : 0;
+  return { fee, base, bonus, total: base + bonus };
+}
+function renderCalc() {
+  const keep = $('#dcEx').value || 'OKX';
+  $('#dcEx').innerHTML = Object.keys(RATES).map(e => `<option>${e}</option>`).join(''); $('#dcEx').value = keep;
+  const vol = Math.max(0, Number($('#dcVol').value) || 0), type = $('#dcType').value, wt = $('#dcTier').checked;
+  const r = calcFor($('#dcEx').value, vol, type, wt);
+  $('#dcFee').textContent = money(r.fee); $('#dcBase').textContent = money(r.base); $('#dcBonus').textContent = '+' + money(r.bonus);
+  $('#dcTotal').textContent = money(r.total); $('#dcYear').textContent = money(r.total * 12);
+  const all = Object.keys(RATES).map(e => [e, calcFor(e, vol, type, wt).total]).sort((a, b) => b[1] - a[1]), top = all[0][1] || 1;
+  $('#dcCompare').innerHTML = `<b>${t('compareTitle')}</b>` + all.map(([e, v]) => `<div class="by-ex-row"><div><span>${e}</span><b class="num">${money(v)}</b></div><div class="progress"><i style="width:${v / top * 100}%"></i></div></div>`).join('');
+}
+$('#dCalc').addEventListener('input', renderCalc);
+$('#dCalc').addEventListener('submit', e => e.preventDefault());
+
+// Login activity (demo sessions)
+function renderSessions() {
+  data.sessions = data.sessions || [{ id: 'cur', dev: 'Chrome · Windows', place: 'Cairo, EG', t: 'now', me: true, ic: 'monitor' }, { id: 's2', dev: 'Safari · iPhone', place: 'Cairo, EG', t: '2d', ic: 'phone' }, { id: 's3', dev: 'Firefox · Linux', place: 'Riyadh, SA', t: '6d', ic: 'monitor' }];
+  $('#sessions').innerHTML = data.sessions.map(s => `<div class="linked-item"><div class="coin"><span class="coin-ic" data-icon="${s.ic}"></span><div><b>${esc(s.dev)}</b><small class="hint">${esc(s.place)} · <span class="num">${s.t === 'now' ? t('ago') : s.t}</span></small></div></div>
+    ${s.me ? `<span class="status ok">${t('thisDevice')}</span>` : `<button class="btn btn-ghost" data-kill="${s.id}">${t('signOutOthers')}</button>`}</div>`).join('');
+  paintIcons($('#sessions'));
+}
+$('#sessions').addEventListener('click', e => {
+  const b = e.target.closest('[data-kill]'); if (!b) return;
+  data.sessions = data.sessions.filter(s => s.id !== b.dataset.kill); save(); renderSessions(); toast(t('tSignedOut'));
+});
+
 function renderAll() {
-  renderUser(); renderOverview(); renderAccounts(); renderWithdraw(); renderHistory(); renderReferrals(); renderSettings(); renderRewards(); renderSupport(); renderBell(); paintIcons();
+  renderUser(); renderOverview(); renderAccounts(); renderWithdraw(); renderHistory(); renderReferrals(); renderSettings(); renderRewards(); renderSupport(); renderBell(); renderMarkets(); renderCalc(); renderSessions(); paintIcons();
 }
 
 function applyLang() {
@@ -351,7 +434,7 @@ function applyLang() {
 }
 
 // Pages via the URL hash
-const PAGES = ['overview', 'accounts', 'withdraw', 'history', 'rewards', 'referrals', 'support', 'settings'];
+const PAGES = ['overview', 'accounts', 'withdraw', 'history', 'markets', 'calculator', 'rewards', 'referrals', 'support', 'settings'];
 function showPage() {
   const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === page));

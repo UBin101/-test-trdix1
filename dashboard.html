@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRIDEX</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%230b1220' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="dashboard.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="dashboard.css?v=6">
 <script>
   // Redirect to the landing page if nobody is signed in (demo, stored in this browser only).
   try { if (!localStorage.getItem('tdx-user')) location.replace('index.html#signup'); } catch (e) {}
@@ -24,6 +24,8 @@
     <a href="#accounts" data-page="accounts"><span class="ic" data-icon="link"></span><span data-i18n="pAccounts"></span></a>
     <a href="#withdraw" data-page="withdraw"><span class="ic" data-icon="wallet"></span><span data-i18n="pWithdraw"></span></a>
     <a href="#history" data-page="history"><span class="ic" data-icon="list"></span><span data-i18n="pHistory"></span></a>
+    <a href="#markets" data-page="markets"><span class="ic" data-icon="chart"></span><span data-i18n="pMarkets"></span></a>
+    <a href="#calculator" data-page="calculator"><span class="ic" data-icon="calc"></span><span data-i18n="pCalculator"></span></a>
     <a href="#rewards" data-page="rewards"><span class="ic" data-icon="gift"></span><span data-i18n="pRewards"></span><span class="nav-badge" data-i18n="new"></span></a>
     <a href="#referrals" data-page="referrals"><span class="ic" data-icon="users"></span><span data-i18n="pReferrals"></span></a>
     <a href="#support" data-page="support"><span class="ic" data-icon="chat"></span><span data-i18n="pSupport"></span></a>
@@ -157,6 +159,36 @@
       </div>
     </section>
 
+    <section class="page" data-page="markets">
+      <div class="card pad">
+        <div class="filters">
+          <div class="seg seg-sm" id="mktTabs"><button type="button" class="on" data-tab="all" data-i18n="all"></button><button type="button" data-tab="fav" data-i18n="favorites"></button><button type="button" data-tab="gainers" data-i18n="gainers"></button></div>
+          <input id="mktSearch" type="search" data-i18n-ph="searchCoin">
+        </div>
+        <div class="table-wrap"><table class="table mkt"><thead><tr><th></th><th data-i18n="coinCol"></th><th data-i18n="price"></th><th data-i18n="change24"></th><th data-i18n="last7"></th><th data-i18n="volume"></th></tr></thead><tbody id="mktBody"></tbody></table></div>
+        <p class="hint" data-i18n="mktNote"></p>
+      </div>
+    </section>
+
+    <section class="page" data-page="calculator">
+      <div class="grid-2">
+        <form class="card pad withdraw" id="dCalc">
+          <label><span data-i18n="thExchange"></span><select id="dcEx"></select></label>
+          <label><span data-i18n="volumeMonthly"></span><input id="dcVol" type="number" min="0" step="1000" value="50000" dir="ltr"></label>
+          <label><span data-i18n="tradeType"></span><select id="dcType"><option value="spot" data-i18n="spot"></option><option value="fut" data-i18n="futures"></option></select></label>
+          <label class="switch"><input type="checkbox" id="dcTier" checked><span data-i18n="includeTier"></span></label>
+        </form>
+        <div class="card pad calc-out">
+          <div class="co-row"><span data-i18n="calcFees"></span><b class="num" id="dcFee"></b></div>
+          <div class="co-row"><span data-i18n="baseBack"></span><b class="num" id="dcBase"></b></div>
+          <div class="co-row"><span data-i18n="tierBonus"></span><b class="num" id="dcBonus"></b></div>
+          <div class="co-row big"><span data-i18n="monthTotal"></span><b class="num" id="dcTotal"></b></div>
+          <div class="co-row"><span data-i18n="yearTotal"></span><b class="num" id="dcYear"></b></div>
+          <div class="compare" id="dcCompare"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="page" data-page="rewards">
       <div class="reward-hero card">
         <div><span class="eyebrow" data-i18n="pRewards"></span><h2 data-i18n="rewardsTitle"></h2><p class="hint" data-i18n="rewardsSub"></p></div>
@@ -206,12 +238,16 @@
         <label class="switch"><input type="checkbox" id="sMail" checked><span data-i18n="mailAlerts"></span></label>
         <button class="btn btn-ghost danger" id="resetDemo" data-i18n="resetDemo"></button>
       </div>
+      <div class="card pad">
+        <h3 data-i18n="loginActivity"></h3>
+        <div class="linked" id="sessions"></div>
+      </div>
     </section>
 
   </main>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="dashboard.js?v=5"></script>
+<script src="dashboard.js?v=6"></script>
 </body>
 </html>
