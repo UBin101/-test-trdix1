@@ -1,34 +1,39 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تريديكس | استرجاع عمولة التداول</title>
-<meta name="description" content="نسخة تجريبية من موقع تريديكس لاسترجاع جزء من عمولة التداول على المنصات.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2322d3ee'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%23071317' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>TRIDEX</title>
+<meta name="description" content="TRIDEX cashback demo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%230b1220' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="demo-bar">نسخة تجريبية للعرض فقط. الأرقام والحسابات هنا وهمية ولا يتم حفظ أي بيانات.</div>
+<div class="demo-bar" data-i18n="demoBar"></div>
+
+<div class="ticker" aria-label="Market prices"><div class="ticker-track" id="ticker"></div></div>
 
 <header class="header">
   <div class="container header-row">
-    <a class="logo" href="#top"><span class="logo-mark">T</span>تريديكس</a>
+    <a class="logo" href="#top"><span class="logo-mark">T</span><span data-i18n="brand"></span></a>
     <nav class="nav" id="nav">
-      <a href="#exchanges">المنصات</a>
-      <a href="#calculator">الحاسبة</a>
-      <a href="#how">طريقة العمل</a>
-      <a href="#dashboard">لوحة التحكم</a>
-      <a href="#faq">الأسئلة</a>
+      <a href="#exchanges" data-i18n="navExchanges"></a>
+      <a href="#calculator" data-i18n="navCalc"></a>
+      <a href="#campaigns" data-i18n="navCampaigns"></a>
+      <a href="#how" data-i18n="navHow"></a>
+      <a href="#dashboard" data-i18n="navDash"></a>
+      <a href="#faq" data-i18n="navFaq"></a>
     </nav>
     <div class="header-actions">
-      <button class="btn btn-ghost" data-open="signin">دخول</button>
-      <button class="btn btn-primary" data-open="signup">إنشاء حساب</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+      <button class="icon-btn" id="langToggle" aria-label="Language">EN</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Theme">☀</button>
+      <button class="btn btn-ghost hide-sm" data-open="signin" data-i18n="signIn"></button>
+      <button class="btn btn-primary" data-open="signup" data-i18n="signUp"></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
     </div>
   </div>
 </header>
@@ -38,31 +43,31 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="pill">استرجاع عمولة · مكافآت · متابعة</span>
-      <h1>استرجع جزء من<br><span class="accent">عمولة تداولك</span> كل يوم</h1>
-      <p class="lead">سجّل في المنصة من رابطنا، واربط رقم حسابك، وإحنا نرجّع لك نسبة من الرسوم اللي بتدفعها. من غير ما نلمس فلوسك.</p>
+      <span class="pill" data-i18n="heroPill"></span>
+      <h1><span data-i18n="heroTitle1"></span><br><span class="grad" data-i18n="heroTitle2"></span></h1>
+      <p class="lead" data-i18n="heroLead"></p>
       <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" data-open="signup">ابدأ دلوقتي</button>
-        <a class="btn btn-ghost btn-lg" href="#calculator">احسب ربحك</a>
+        <button class="btn btn-primary btn-lg" data-open="signup" data-i18n="heroStart"></button>
+        <a class="btn btn-ghost btn-lg" href="#calculator" data-i18n="heroCalc"></a>
       </div>
       <div class="stats">
-        <div><strong data-count="12480">0</strong><span>مستخدم مسجّل</span></div>
-        <div><strong data-count="384200" data-prefix="$">0</strong><span>عمولة مسترجعة</span></div>
-        <div><strong data-count="6">0</strong><span>منصات شريكة</span></div>
+        <div><strong data-count="12480">0</strong><span data-i18n="statUsers"></span></div>
+        <div><strong data-count="384200" data-prefix="$">0</strong><span data-i18n="statPaid"></span></div>
+        <div><strong data-count="6">0</strong><span data-i18n="statPartners"></span></div>
       </div>
     </div>
     <div class="hero-card">
-      <div class="hero-card-head"><span>رصيدك المتاح</span><span class="badge-up">+12.4%</span></div>
-      <div class="hero-balance">$248.60</div>
+      <div class="hero-card-head"><span data-i18n="available"></span><span class="badge-up">+12.4%</span></div>
+      <div class="hero-balance num">$248.60</div>
       <div class="mini-chart" aria-hidden="true">
         <span style="--h:30%"></span><span style="--h:45%"></span><span style="--h:38%"></span><span style="--h:60%"></span>
         <span style="--h:52%"></span><span style="--h:70%"></span><span style="--h:66%"></span><span style="--h:85%"></span>
         <span style="--h:78%"></span><span style="--h:95%"></span>
       </div>
       <ul class="hero-list">
-        <li><span>OKX</span><b>$142.10</b></li>
-        <li><span>Binance</span><b>$71.30</b></li>
-        <li><span>Bybit</span><b>$35.20</b></li>
+        <li><span>OKX</span><b class="num">$142.10</b></li>
+        <li><span>Binance</span><b class="num">$71.30</b></li>
+        <li><span>Bybit</span><b class="num">$35.20</b></li>
       </ul>
     </div>
   </div>
@@ -71,8 +76,9 @@
 <section class="section" id="exchanges">
   <div class="container">
     <div class="section-head">
-      <h2>المنصات الشريكة</h2>
-      <p>كل منصة ليها نسبة استرجاع مختلفة. اختار المنصة وسجّل من الرابط.</p>
+      <span class="eyebrow" data-i18n="exEyebrow"></span>
+      <h2 data-i18n="exTitle"></h2>
+      <p data-i18n="exSub"></p>
     </div>
     <div class="exchange-grid" id="exchangeGrid"></div>
   </div>
@@ -81,104 +87,151 @@
 <section class="section section-alt" id="calculator">
   <div class="container calc-grid">
     <div class="section-head start">
-      <h2>حاسبة الاسترجاع</h2>
-      <p>اكتب حجم تداولك الشهري، واختار المنصة، وشوف هتسترجع كام.</p>
+      <span class="eyebrow" data-i18n="calcEyebrow"></span>
+      <h2 data-i18n="calcTitle"></h2>
+      <p data-i18n="calcSub"></p>
+      <ul class="checks">
+        <li data-i18n="calcCheck1"></li>
+        <li data-i18n="calcCheck2"></li>
+        <li data-i18n="calcCheck3"></li>
+      </ul>
     </div>
     <form class="calc card" id="calcForm">
-      <label>المنصة
-        <select id="calcExchange"></select>
+      <label><span data-i18n="calcExchange"></span><select id="calcExchange"></select></label>
+      <label><span data-i18n="calcVolume"></span>
+        <input id="calcVolume" type="range" min="1000" max="1000000" step="1000" value="50000">
+        <output class="range-out num" id="calcVolumeOut"></output>
       </label>
-      <label>حجم التداول الشهري (دولار)
-        <input id="calcVolume" type="number" min="0" step="100" value="50000" inputmode="numeric">
-      </label>
-      <label>نوع التداول
-        <select id="calcType">
-          <option value="spot">فوري (سبوت)</option>
-          <option value="futures">عقود (فيوتشرز)</option>
-        </select>
-      </label>
+      <div class="seg" role="radiogroup">
+        <label class="seg-item"><input type="radio" name="calcType" value="spot" checked><span data-i18n="spot"></span></label>
+        <label class="seg-item"><input type="radio" name="calcType" value="futures"><span data-i18n="futures"></span></label>
+      </div>
       <div class="calc-result">
-        <div><span>الرسوم اللي بتدفعها</span><b id="calcFee">$0</b></div>
-        <div><span>الاسترجاع الشهري</span><b class="accent" id="calcBack">$0</b></div>
-        <div><span>الاسترجاع السنوي</span><b id="calcYear">$0</b></div>
+        <div><span data-i18n="calcFee"></span><b class="num" id="calcFee">$0</b></div>
+        <div class="hl"><span data-i18n="calcBack"></span><b class="num" id="calcBack">$0</b></div>
+        <div><span data-i18n="calcYear"></span><b class="num" id="calcYear">$0</b></div>
       </div>
     </form>
   </div>
 </section>
 
-<section class="section" id="how">
+<section class="section" id="campaigns">
   <div class="container">
     <div class="section-head">
-      <h2>ثلاث خطوات بس</h2>
-      <p>من التسجيل لحد ما الفلوس توصلك.</p>
+      <span class="eyebrow" data-i18n="campEyebrow"></span>
+      <h2 data-i18n="campTitle"></h2>
+      <p data-i18n="campSub"></p>
+    </div>
+    <div class="camp-grid" id="campGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="howEyebrow"></span>
+      <h2 data-i18n="howTitle"></h2>
+      <p data-i18n="howSub"></p>
     </div>
     <div class="steps">
-      <div class="step card"><span class="step-num">01</span><h3>أنشئ حسابك</h3><p>سجّل في تريديكس بإيميلك وفعّل الحساب.</p></div>
-      <div class="step card"><span class="step-num">02</span><h3>اربط المنصة</h3><p>سجّل في المنصة من رابطنا، وابعت رقم حسابك التعريفي للمراجعة.</p></div>
-      <div class="step card"><span class="step-num">03</span><h3>اسحب أرباحك</h3><p>العمولة بتتجمع في رصيدك، وتسحبها على محفظتك في خلال 48 ساعة.</p></div>
+      <div class="step card"><span class="step-num">01</span><h3 data-i18n="step1T"></h3><p data-i18n="step1D"></p></div>
+      <div class="step card"><span class="step-num">02</span><h3 data-i18n="step2T"></h3><p data-i18n="step2D"></p></div>
+      <div class="step card"><span class="step-num">03</span><h3 data-i18n="step3T"></h3><p data-i18n="step3D"></p></div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="security">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="secEyebrow"></span>
+      <h2 data-i18n="secTitle"></h2>
+    </div>
+    <div class="sec-grid" id="secGrid"></div>
   </div>
 </section>
 
 <section class="section section-alt" id="dashboard">
   <div class="container">
     <div class="section-head">
-      <h2>شكل لوحة التحكم</h2>
-      <p>ده مثال للي المستخدم هيشوفه بعد ما يسجّل دخول.</p>
+      <span class="eyebrow" data-i18n="dashEyebrow"></span>
+      <h2 data-i18n="dashTitle"></h2>
+      <p data-i18n="dashSub"></p>
     </div>
     <div class="dash card">
       <aside class="dash-side">
-        <div class="dash-user"><span class="avatar">ع</span><div><b>عزام</b><small>عضو منذ 2026</small></div></div>
-        <button class="dash-tab active" data-tab="overview">نظرة عامة</button>
-        <button class="dash-tab" data-tab="accounts">الحسابات المربوطة</button>
-        <button class="dash-tab" data-tab="withdraw">السحب</button>
-        <button class="dash-tab" data-tab="referral">الإحالات</button>
+        <div class="dash-user"><span class="avatar">A</span><div><b data-i18n="userName"></b><small data-i18n="memberSince"></small></div></div>
+        <button class="dash-tab active" data-tab="overview" data-i18n="tabOverview"></button>
+        <button class="dash-tab" data-tab="accounts" data-i18n="tabAccounts"></button>
+        <button class="dash-tab" data-tab="withdraw" data-i18n="tabWithdraw"></button>
+        <button class="dash-tab" data-tab="referral" data-i18n="tabReferral"></button>
+        <button class="dash-tab" data-tab="alerts"><span data-i18n="tabAlerts"></span> <span class="dot-count">3</span></button>
       </aside>
       <div class="dash-body">
         <div class="dash-panel active" data-panel="overview">
           <div class="kpis">
-            <div class="kpi"><span>الرصيد المتاح</span><b>$248.60</b></div>
-            <div class="kpi"><span>قيد المراجعة</span><b>$31.20</b></div>
-            <div class="kpi"><span>إجمالي المسحوب</span><b>$1,120.00</b></div>
+            <div class="kpi"><span data-i18n="available"></span><b class="num">$248.60</b></div>
+            <div class="kpi"><span data-i18n="pending"></span><b class="num">$31.20</b></div>
+            <div class="kpi"><span data-i18n="withdrawn"></span><b class="num">$1,120.00</b></div>
           </div>
-          <h4>آخر العمليات</h4>
-          <table class="table">
-            <thead><tr><th>التاريخ</th><th>المنصة</th><th>النوع</th><th>المبلغ</th></tr></thead>
-            <tbody id="txBody"></tbody>
-          </table>
+          <div class="bars card-inner">
+            <div class="bars-head"><b data-i18n="monthly"></b><small data-i18n="last6"></small></div>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+          <h4 data-i18n="recentTx"></h4>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th data-i18n="thDate"></th><th data-i18n="thExchange"></th><th data-i18n="thType"></th><th data-i18n="thAmount"></th></tr></thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
         </div>
         <div class="dash-panel" data-panel="accounts">
           <div class="linked" id="linkedList"></div>
           <form class="link-form" id="linkForm">
             <select id="linkExchange"></select>
-            <input id="linkUid" placeholder="رقم الحساب UID" inputmode="numeric" pattern="[0-9]{6,20}" required>
-            <button class="btn btn-primary">ربط</button>
+            <input id="linkUid" data-i18n-ph="uidPh" inputmode="numeric" pattern="[0-9]{6,20}" required>
+            <button class="btn btn-primary" data-i18n="link"></button>
           </form>
-          <p class="hint">رقم الحساب بيتعرف بيه حسابك بس، ومش بيدّي أي صلاحية على فلوسك.</p>
+          <p class="hint" data-i18n="uidHint"></p>
         </div>
         <div class="dash-panel" data-panel="withdraw">
-          <form class="withdraw card-inner" id="withdrawForm">
-            <label>العملة<select><option>USDT</option><option>USDC</option></select></label>
-            <label>الشبكة<select><option>TRC20</option><option>BEP20</option><option>Arbitrum</option></select></label>
-            <label>عنوان المحفظة<input required placeholder="الصق عنوان محفظتك هنا"></label>
-            <label>المبلغ<input id="wdAmount" type="number" min="10" max="248.6" step="0.01" required placeholder="الحد الأدنى 10 دولار"></label>
-            <button class="btn btn-primary">اطلب السحب</button>
+          <form class="withdraw" id="withdrawForm">
+            <label><span data-i18n="coin"></span><select><option>USDT</option><option>USDC</option></select></label>
+            <label><span data-i18n="network"></span><select><option>TRC20</option><option>BEP20</option><option>Arbitrum</option></select></label>
+            <label><span data-i18n="wallet"></span><input required data-i18n-ph="walletPh" dir="ltr"></label>
+            <label><span data-i18n="amount"></span><input id="wdAmount" type="number" min="10" max="248.6" step="0.01" required data-i18n-ph="amountPh"></label>
+            <button class="btn btn-primary" data-i18n="requestWd"></button>
           </form>
         </div>
         <div class="dash-panel" data-panel="referral">
-          <p>ادعُ أصحابك وخُد 10% من الاسترجاع بتاعهم.</p>
-          <div class="ref-box"><code id="refLink">https://tridex.example/r/AZZAM26</code><button class="btn btn-ghost" id="copyRef">نسخ</button></div>
-          <div class="kpis"><div class="kpi"><span>المدعوين</span><b>14</b></div><div class="kpi"><span>أرباح الإحالة</span><b>$46.80</b></div></div>
+          <p data-i18n="refText"></p>
+          <div class="ref-box"><code id="refLink">https://tridex.example/r/AZZAM26</code><button class="btn btn-ghost" id="copyRef" data-i18n="copy"></button></div>
+          <div class="kpis"><div class="kpi"><span data-i18n="invited"></span><b class="num">14</b></div><div class="kpi"><span data-i18n="refEarn"></span><b class="num">$46.80</b></div></div>
+        </div>
+        <div class="dash-panel" data-panel="alerts">
+          <ul class="alerts" id="alertList"></ul>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="revEyebrow"></span>
+      <h2 data-i18n="revTitle"></h2>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="faq">
   <div class="container narrow">
     <div class="section-head">
-      <h2>أسئلة شائعة</h2>
+      <span class="eyebrow" data-i18n="faqEyebrow"></span>
+      <h2 data-i18n="faqTitle"></h2>
     </div>
     <div class="faq" id="faqList"></div>
   </div>
@@ -186,32 +239,45 @@
 
 <section class="cta">
   <div class="container cta-box">
-    <h2>جاهز تسترجع عمولتك؟</h2>
-    <p>التسجيل مجاني وبياخد أقل من دقيقة.</p>
-    <button class="btn btn-primary btn-lg" data-open="signup">أنشئ حسابك</button>
+    <h2 data-i18n="ctaTitle"></h2>
+    <p data-i18n="ctaSub"></p>
+    <form class="news" id="newsForm">
+      <input type="email" required data-i18n-ph="emailPh" dir="ltr">
+      <button class="btn btn-primary" data-i18n="notifyMe"></button>
+    </form>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark">T</span><span data-i18n="brand"></span></a>
+      <p class="hint" data-i18n="footAbout"></p>
+    </div>
+    <div><b data-i18n="footProduct"></b><a href="#exchanges" data-i18n="navExchanges"></a><a href="#calculator" data-i18n="navCalc"></a><a href="#campaigns" data-i18n="navCampaigns"></a></div>
+    <div><b data-i18n="footHelp"></b><a href="#faq" data-i18n="navFaq"></a><a href="#how" data-i18n="navHow"></a><a href="#security" data-i18n="secEyebrow"></a></div>
+  </div>
   <div class="container footer-row">
-    <span>© 2026 تريديكس. نسخة تجريبية.</span>
-    <span>التداول فيه مخاطرة. استرجاع العمولة مش ضمان لأي ربح.</span>
+    <span data-i18n="copyright"></span>
+    <span data-i18n="risk"></span>
   </div>
 </footer>
 
+<button class="to-top" id="toTop" aria-label="Top">↑</button>
+
 <div class="modal" id="modal" hidden>
   <div class="modal-box card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" data-close aria-label="إغلاق">×</button>
+    <button class="modal-close" data-close aria-label="Close">×</button>
     <h3 id="modalTitle"></h3>
     <form id="authForm">
-      <label data-only="signup">الاسم<input name="name" autocomplete="name"></label>
-      <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
-      <label>كلمة السر<input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+      <label data-only="signup"><span data-i18n="name"></span><input name="name" autocomplete="name"></label>
+      <label><span data-i18n="email"></span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label><span data-i18n="password"></span><input name="password" type="password" minlength="8" required autocomplete="current-password" dir="ltr"></label>
       <button class="btn btn-primary btn-block" id="authSubmit"></button>
     </form>
-    <p class="hint center">في النسخة التجريبية مفيش حساب حقيقي بيتعمل.</p>
+    <p class="hint center" data-i18n="authHint"></p>
   </div>
 </div>
 
