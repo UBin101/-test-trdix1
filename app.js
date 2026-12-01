@@ -40,11 +40,11 @@ const T = {
     ctaTitle: 'جاهز تسترجع عمولتك؟', ctaSub: 'سيب إيميلك ونبلغك أول ما نفتح.', emailPh: 'you@email.com', notifyMe: 'بلّغني',
     footAbout: 'منصة لاسترجاع جزء من رسوم التداول على أشهر منصات العملات الرقمية.', footProduct: 'المنتج', footHelp: 'المساعدة',
     copyright: '© 2026 تريديكس. نسخة تجريبية.', risk: 'التداول فيه مخاطرة. استرجاع العمولة مش ضمان لأي ربح.',
-    name: 'الاسم', email: 'البريد الإلكتروني', password: 'كلمة السر', authHint: 'في النسخة التجريبية مفيش حساب حقيقي بيتعمل.',
+    name: 'الاسم', email: 'البريد الإلكتروني', password: 'كلمة السر', authHint: 'نسخة تجريبية: الاسم والإيميل بيتحفظوا في متصفحك بس، وكلمة السر مش بتتحفظ.',
     signupTitle: 'إنشاء حساب جديد', signinTitle: 'تسجيل الدخول', createBtn: 'إنشاء الحساب', loginBtn: 'دخول',
     tLinked: 'اتبعت طلب الربط للمراجعة', tWd: 'اتسجل طلب السحب بمبلغ ', tCopied: 'اتنسخ الرابط', tCopyFail: 'مقدرتش أنسخ، انسخه بإيدك',
     tJoin: 'في الموقع الحقيقي هيفتح رابط التسجيل في ', tWelcome: 'أهلًا بيك! اتعمل حساب تجريبي', tLogin: 'اتسجل الدخول (تجريبي)',
-    tNews: 'تمام، هنبلغك أول ما نفتح', tCamp: 'اتسجلت في المسابقة (تجريبي)',
+    myDash: 'لوحتي', tNews: 'تمام، هنبلغك أول ما نفتح', tCamp: 'اتسجلت في المسابقة (تجريبي)',
     days: 'ي', months: ['يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر']
   },
   en: {
@@ -84,11 +84,11 @@ const T = {
     ctaTitle: 'Ready to get your fees back?', ctaSub: 'Leave your email and we will tell you when we launch.', emailPh: 'you@email.com', notifyMe: 'Notify me',
     footAbout: 'A platform that returns part of your trading fees on top crypto exchanges.', footProduct: 'Product', footHelp: 'Help',
     copyright: '© 2026 TRIDEX. Demo version.', risk: 'Trading involves risk. Cashback does not guarantee any profit.',
-    name: 'Name', email: 'Email', password: 'Password', authHint: 'No real account is created in this demo.',
+    name: 'Name', email: 'Email', password: 'Password', authHint: 'Demo: your name and email stay in this browser only. The password is not saved.',
     signupTitle: 'Create an account', signinTitle: 'Sign in', createBtn: 'Create account', loginBtn: 'Sign in',
     tLinked: 'Link request sent for review', tWd: 'Withdrawal requested: ', tCopied: 'Link copied', tCopyFail: 'Could not copy, please copy it manually',
     tJoin: 'On the real site this opens the sign-up link for ', tWelcome: 'Welcome! Demo account created', tLogin: 'Signed in (demo)',
-    tNews: 'Done, we will let you know', tCamp: 'You joined the contest (demo)',
+    myDash: 'My dashboard', tNews: 'Done, we will let you know', tCamp: 'You joined the contest (demo)',
     days: 'd', months: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
   }
 };
@@ -237,6 +237,7 @@ function applyLang() {
   $('#langToggle').textContent = lang === 'ar' ? 'EN' : 'ع';
   renderExchanges(); renderCampaigns(); renderSecurity(); renderReviews(); renderFaq(); renderDashboard(); calc();
   if (!$('#modal').hidden) openModal($('#modal').dataset.kind);
+  applyAuthState();
 }
 
 $('#langToggle').addEventListener('click', () => {
@@ -325,11 +326,27 @@ modal.addEventListener('click', e => { if (e.target === modal || e.target.closes
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
 $('#authForm').addEventListener('submit', e => {
   e.preventDefault();
-  const kind = modal.dataset.kind;
-  closeModal();
-  toast(t(kind === 'signup' ? 'tWelcome' : 'tLogin'));
-  location.hash = 'dashboard';
+  const f = new FormData(e.target);
+  const email = String(f.get('email')).trim();
+  const name = String(f.get('name') || '').trim() || email.split('@')[0];
+  // Demo only: keep name and email in this browser. The password is never stored.
+  try { localStorage.setItem('tdx-user', JSON.stringify({ name, email })); } catch { }
+  if (modal.dataset.kind === 'signup') { try { localStorage.removeItem('tdx-data'); } catch { } }
+  location.href = 'dashboard.html';
 });
+
+// Signed-in visitors get a shortcut to their dashboard
+function signedIn() { try { return !!localStorage.getItem('tdx-user'); } catch { return false; } }
+function applyAuthState() {
+  if (!signedIn()) return;
+  $$('.header-actions [data-open]').forEach(b => {
+    const link = document.createElement('a');
+    link.className = b.className; link.href = 'dashboard.html'; if (b.dataset.open === 'signup') link.dataset.i18n = 'myDash';
+    link.textContent = b.dataset.open === 'signup' ? t('myDash') : '';
+    if (b.dataset.open === 'signup') b.replaceWith(link); else b.remove();
+  });
+}
+if (location.hash === '#signup' && !signedIn()) setTimeout(() => openModal('signup'), 50);
 
 // Mobile menu and back-to-top
 $('#menuToggle').addEventListener('click', () => $('#nav').classList.toggle('open'));

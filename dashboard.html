@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIDEX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%230b1220' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="dashboard.css?v=4">
+<script>
+  // Redirect to the landing page if nobody is signed in (demo, stored in this browser only).
+  try { if (!localStorage.getItem('tdx-user')) location.replace('index.html#signup'); } catch (e) {}
+</script>
+</head>
+<body class="app-body">
+
+<aside class="app-side" id="side">
+  <a class="logo" href="index.html"><span class="logo-mark">T</span><span data-i18n="brand"></span></a>
+  <nav class="app-nav">
+    <a href="#overview" data-page="overview"><span class="ic">▦</span><span data-i18n="pOverview"></span></a>
+    <a href="#accounts" data-page="accounts"><span class="ic">⛓</span><span data-i18n="pAccounts"></span></a>
+    <a href="#withdraw" data-page="withdraw"><span class="ic">↗</span><span data-i18n="pWithdraw"></span></a>
+    <a href="#history" data-page="history"><span class="ic">☰</span><span data-i18n="pHistory"></span></a>
+    <a href="#referrals" data-page="referrals"><span class="ic">♺</span><span data-i18n="pReferrals"></span></a>
+    <a href="#settings" data-page="settings"><span class="ic">⚙</span><span data-i18n="pSettings"></span></a>
+  </nav>
+  <button class="btn btn-ghost app-logout" id="logout" data-i18n="logout"></button>
+</aside>
+
+<div class="app-main">
+  <header class="app-top">
+    <button class="icon-btn app-menu" id="sideToggle" aria-label="Menu">☰</button>
+    <h1 class="app-title" id="pageTitle"></h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="langToggle" aria-label="Language">EN</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Theme"></button>
+      <div class="app-user"><span class="avatar" id="avatar">A</span><div><b id="userName"></b><small id="userEmail" class="num"></small></div></div>
+    </div>
+  </header>
+
+  <main class="app-content">
+
+    <section class="page" data-page="overview">
+      <div class="welcome card">
+        <div><h2 id="welcomeText"></h2><p class="hint" data-i18n="welcomeSub"></p></div>
+        <a class="btn btn-primary" href="#accounts" data-i18n="linkNow"></a>
+      </div>
+      <div class="kpis kpis-4">
+        <div class="kpi card"><span data-i18n="available"></span><b class="num" id="kAvail"></b></div>
+        <div class="kpi card"><span data-i18n="pending"></span><b class="num" id="kPending"></b></div>
+        <div class="kpi card"><span data-i18n="withdrawn"></span><b class="num" id="kWithdrawn"></b></div>
+        <div class="kpi card"><span data-i18n="linkedCount"></span><b class="num" id="kLinked"></b></div>
+      </div>
+      <div class="grid-2">
+        <div class="card pad">
+          <div class="bars-head"><b data-i18n="monthly"></b><small class="hint" data-i18n="last6"></small></div>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+        <div class="card pad">
+          <div class="bars-head"><b data-i18n="byExchange"></b></div>
+          <div id="byExchange" class="by-ex"></div>
+        </div>
+      </div>
+      <div class="card pad">
+        <div class="bars-head"><b data-i18n="recentTx"></b><a href="#history" class="link" data-i18n="viewAll"></a></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th data-i18n="thDate"></th><th data-i18n="thExchange"></th><th data-i18n="thType"></th><th data-i18n="thAmount"></th></tr></thead><tbody id="recentBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="accounts">
+      <div class="card pad">
+        <h3 data-i18n="addAccount"></h3>
+        <form class="link-form" id="linkForm">
+          <select id="linkExchange"></select>
+          <input id="linkUid" data-i18n-ph="uidPh" inputmode="numeric" pattern="[0-9]{6,20}" required dir="ltr">
+          <button class="btn btn-primary" data-i18n="link"></button>
+        </form>
+        <p class="hint" data-i18n="uidHint"></p>
+      </div>
+      <div class="card pad">
+        <h3 data-i18n="yourAccounts"></h3>
+        <div class="linked" id="linkedList"></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="withdraw">
+      <div class="grid-2">
+        <form class="card pad withdraw" id="withdrawForm">
+          <div class="kpi"><span data-i18n="available"></span><b class="num" id="wAvail"></b></div>
+          <label><span data-i18n="coin"></span><select id="wCoin"><option>USDT</option><option>USDC</option></select></label>
+          <label><span data-i18n="network"></span><select id="wNet"><option>TRC20</option><option>BEP20</option><option>Arbitrum</option></select></label>
+          <label><span data-i18n="wallet"></span><input id="wAddr" required minlength="20" data-i18n-ph="walletPh" dir="ltr"></label>
+          <label><span data-i18n="amount"></span><input id="wAmount" type="number" min="10" step="0.01" required data-i18n-ph="amountPh" dir="ltr"></label>
+          <button class="btn btn-primary" data-i18n="requestWd"></button>
+          <p class="hint" data-i18n="wdNote"></p>
+        </form>
+        <div class="card pad">
+          <h3 data-i18n="wdRequests"></h3>
+          <div class="linked" id="wdList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="history">
+      <div class="card pad">
+        <div class="filters">
+          <select id="fType"><option value="" data-i18n="allTypes"></option><option value="txCommission" data-i18n="txCommission"></option><option value="txWithdraw" data-i18n="txWithdraw"></option><option value="txReferral" data-i18n="txReferral"></option></select>
+          <select id="fEx"></select>
+        </div>
+        <div class="table-wrap"><table class="table"><thead><tr><th data-i18n="thDate"></th><th data-i18n="thExchange"></th><th data-i18n="thType"></th><th data-i18n="thAmount"></th></tr></thead><tbody id="historyBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="referrals">
+      <div class="card pad">
+        <p data-i18n="refText"></p>
+        <div class="ref-box"><code id="refLink"></code><button class="btn btn-ghost" id="copyRef" data-i18n="copy"></button></div>
+        <div class="kpis"><div class="kpi"><span data-i18n="invited"></span><b class="num">14</b></div><div class="kpi"><span data-i18n="refEarn"></span><b class="num">$46.80</b></div><div class="kpi"><span data-i18n="refRate"></span><b class="num">10%</b></div></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="settings">
+      <form class="card pad withdraw" id="profileForm">
+        <h3 data-i18n="profile"></h3>
+        <label><span data-i18n="name"></span><input id="sName" required></label>
+        <label><span data-i18n="email"></span><input id="sEmail" type="email" required dir="ltr"></label>
+        <label><span data-i18n="country"></span><select id="sCountry"></select></label>
+        <button class="btn btn-primary" data-i18n="save"></button>
+      </form>
+      <div class="card pad withdraw">
+        <h3 data-i18n="security"></h3>
+        <label class="switch"><input type="checkbox" id="s2fa"><span data-i18n="twoFa"></span></label>
+        <label class="switch"><input type="checkbox" id="sMail" checked><span data-i18n="mailAlerts"></span></label>
+        <button class="btn btn-ghost danger" id="resetDemo" data-i18n="resetDemo"></button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="dashboard.js?v=4"></script>
+</body>
+</html>
