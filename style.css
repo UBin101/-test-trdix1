@@ -248,3 +248,7 @@ input[type=range]{padding:0;accent-color:var(--primary);background:none;border:0
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 td.num,th.num{display:table-cell}
+/* Spider logo: white mark and bold wordmark, like the TRIDEX logo */
+.logo{gap:8px;font-weight:900;letter-spacing:.01em}
+.logo-mark{background:none;width:34px;height:34px;color:var(--text);border-radius:0}
+.logo-spider{width:34px;height:34px}
