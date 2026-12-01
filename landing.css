@@ -104,3 +104,59 @@
 }
 .header-actions .btn{white-space:nowrap}
 @media (max-width:420px){#langToggle{display:none}}
+
+/* ---- Hero matching the real TRIDEX layout ---- */
+.hero-x{position:relative;overflow:hidden;padding:40px 0 60px;background:radial-gradient(900px 500px at 75% 40%,color-mix(in srgb,var(--primary) 10%,transparent),transparent 70%)}
+.hero-rings{position:absolute;inset-inline-end:8%;top:50%;width:0;height:0;pointer-events:none}
+.hero-rings i{position:absolute;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%)}
+.hero-rings i:nth-child(1){width:420px;height:420px}
+.hero-rings i:nth-child(2){width:640px;height:640px;opacity:.7}
+.hero-rings i:nth-child(3){width:880px;height:880px;opacity:.4}
+[dir="rtl"] .hero-rings i{transform:translate(50%,-50%)}
+.hero-x .hero-grid{position:relative;grid-template-columns:1fr 1fr;gap:40px}
+.kicker{margin:0 0 18px;font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sub)}
+html[lang="ar"] .kicker{letter-spacing:.04em;font-size:.95rem}
+.hero-title{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 26px;font-weight:800}
+html[lang="ar"] .hero-title{letter-spacing:0;line-height:1.35}
+.hero-title span{display:block}
+.hero-x .lead{font-size:1.1rem;max-width:520px;margin:0}
+.hero-x .hero-actions{margin:34px 0 0}
+.btn-arrow{gap:28px;padding-inline:26px}
+.btn-arrow .arr{font-size:1.15rem;line-height:1}
+[dir="rtl"] .btn-arrow .arr{transform:scaleX(-1)}
+.btn-outline{background:transparent;border:1px solid color-mix(in srgb,var(--primary) 45%,var(--line));color:var(--text);gap:18px}
+.btn-outline:hover{background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.arr-sm{color:var(--sub);font-size:.9rem}
+
+.ws-stage{position:relative;perspective:1400px;padding:20px 30px 60px}
+.ws-card{position:relative;background:linear-gradient(170deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:22px;padding:28px 30px 18px;box-shadow:0 40px 90px rgba(0,0,0,.55);transform:rotateY(-14deg) rotateX(4deg) rotateZ(-2deg);transform-origin:center}
+[dir="rtl"] .ws-card{transform:rotateY(14deg) rotateX(4deg) rotateZ(2deg)}
+.ws-top{display:flex;justify-content:space-between;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--sub)}
+html[lang="ar"] .ws-top{letter-spacing:0;font-size:.8rem}
+.ws-brand{display:flex;align-items:center;gap:8px}
+.ws-brand i{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.ws-big{font-size:2.1rem;font-weight:600;letter-spacing:-.02em;margin:26px 0 6px}
+.ws-sub{color:var(--sub);font-size:.88rem;margin:0 0 14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ws-row{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);position:relative}
+.ws-row:last-child{border-bottom:0}
+.ws-row b{display:block;font-size:.95rem}
+.ws-row small{color:var(--sub);font-size:.8rem}
+.ws-row i{position:absolute;inset-inline-end:4px;top:16px;font-style:normal;color:var(--sub);font-size:.8rem}
+.ws-row:hover b{color:var(--primary)}
+.ws-ri{flex:none;width:32px;height:32px;color:var(--text)}
+.ws-ri svg{width:24px;height:24px}
+.ws-float{position:absolute;inset-inline-end:0;bottom:18px;display:flex;align-items:center;gap:14px;background:#fff;color:#0a0a0a;border-radius:14px;padding:16px 22px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-3deg)}
+[dir="rtl"] .ws-float{transform:rotate(3deg)}
+[data-theme="light"] .ws-float{background:#0a0a0a;color:#fff}
+.ws-float small{display:block;color:#6b6b6b;font-size:.78rem}
+.ws-float b{font-size:.92rem}
+.ws-fi{width:28px;height:28px;color:var(--primary)}
+[data-theme="light"] .ws-card{box-shadow:0 30px 70px rgba(0,0,0,.12)}
+
+@media (max-width:900px){
+  .hero-x .hero-grid{grid-template-columns:1fr}
+  .ws-card,[dir="rtl"] .ws-card{transform:none}
+  .ws-stage{padding:10px 0 50px}
+  .hero-rings{display:none}
+}
+.arr svg{width:18px;height:18px}.arr-sm svg,.ws-row i svg{width:14px;height:14px}

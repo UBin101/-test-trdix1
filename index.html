@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="landing.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="landing.css?v=9">
 </head>
 <body>
 
@@ -38,32 +38,29 @@
 
 <main id="top">
 
-<!-- Hero with workspace preview -->
-<section class="hero">
+<!-- Hero with workspace preview (layout follows the real TRIDEX hero) -->
+<section class="hero hero-x">
+  <div class="hero-rings" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="container hero-grid">
-    <div>
-      <span class="pill" data-i18n="heroPill"></span>
-      <h1><span data-i18n="heroTitle1"></span><br><span class="grad" data-i18n="heroTitle2"></span></h1>
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="heroPill"></p>
+      <h1 class="hero-title"><span data-i18n="heroTitle1"></span><span class="grad" data-i18n="heroTitle2"></span></h1>
       <p class="lead" data-i18n="heroLead"></p>
       <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" data-open="signup" data-i18n="heroStart"></button>
-        <a class="btn btn-ghost btn-lg" href="#how"><span data-i18n="heroHow"></span> ↗</a>
-      </div>
-      <div class="stats">
-        <div><strong data-count="3">0</strong><span data-i18n="statLive"></span></div>
-        <div><strong data-count="55" data-suffix="%">0</strong><span data-i18n="statTop"></span></div>
-        <div><strong>48h</strong><span data-i18n="statReview"></span></div>
+        <button class="btn btn-primary btn-lg btn-arrow" data-open="signup"><span data-i18n="heroStart"></span><span class="arr" data-icon="arrow"></span></button>
+        <a class="btn btn-outline btn-lg" href="#how"><span data-i18n="heroHow"></span><span class="arr-sm" data-icon="ext"></span></a>
       </div>
     </div>
-    <div class="workspace">
-      <div class="ws-head"><span class="eyebrow" data-i18n="wsEyebrow"></span><span class="ws-brand">TRIDEX</span></div>
-      <h2 class="ws-title"><span data-i18n="wsTitle"></span><small data-i18n="wsSub"></small></h2>
-      <div class="ws-grid">
-        <a class="ws-tile" href="#features"><span class="ws-ic" data-icon="link"></span><b data-i18n="wsT1"></b><small data-i18n="wsD1"></small><i>↗</i></a>
-        <a class="ws-tile" href="#features"><span class="ws-ic cyan" data-icon="chart"></span><b data-i18n="wsT2"></b><small data-i18n="wsD2"></small><i>↗</i></a>
-        <a class="ws-tile" href="#activities"><span class="ws-ic violet" data-icon="gift"></span><b data-i18n="wsT3"></b><small data-i18n="wsD3"></small><i>↗</i></a>
-        <a class="ws-tile" href="#calculator"><span class="ws-ic amber" data-icon="calc"></span><b data-i18n="wsT4"></b><small data-i18n="wsD4"></small><i>↗</i></a>
+    <div class="ws-stage">
+      <div class="ws-card">
+        <div class="ws-top"><span data-i18n="wsEyebrow"></span><span class="ws-brand"><i></i>TRIDEX</span></div>
+        <h2 class="ws-big" data-i18n="wsTitle"></h2>
+        <p class="ws-sub" data-i18n="wsSub"></p>
+        <a class="ws-row" href="#features"><span class="ws-ri" data-icon="rings"></span><span><b data-i18n="wsT1"></b><small data-i18n="wsD1"></small></span><i data-icon="ext"></i></a>
+        <a class="ws-row" href="#features"><span class="ws-ri" data-icon="chart"></span><span><b data-i18n="wsT2"></b><small data-i18n="wsD2"></small></span><i data-icon="ext"></i></a>
+        <a class="ws-row" href="#activities"><span class="ws-ri" data-icon="gift"></span><span><b data-i18n="wsT3"></b><small data-i18n="wsD3"></small></span><i data-icon="ext"></i></a>
       </div>
+      <a class="ws-float" href="#calculator"><span class="ws-fi" data-icon="calc"></span><span><small data-i18n="wsT4"></small><b data-i18n="wsD4"></b></span></a>
     </div>
   </div>
 </section>
@@ -246,6 +243,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

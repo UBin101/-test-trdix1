@@ -13,7 +13,7 @@ const T = {
     statLive: 'منصات بعروض مؤكدة', statTop: 'أعلى نسبة استرداد', statReview: 'أقصى مدة مراجعة',
     wsEyebrow: 'مساحة عملك', wsTitle: 'رؤية أوضح.', wsSub: 'من الربط للاكتشاف.',
     wsT1: 'الحسابات المربوطة', wsD1: 'أرقام حساباتك في المنصات، مع بعض.', wsT2: 'نشاط الحساب', wsD2: 'تابع اللي يهمك.',
-    wsT3: 'أحداث المنصات', wsD3: 'اكتشف فرصتك الجاية.', wsT4: 'تقدير الرسوم', wsD4: 'قبل صفقتك الجاية.',
+    wsT3: 'أحداث المنصات', wsD3: 'اكتشف فرصتك الجاية.', wsT4: 'تقدير الرسوم.', wsD4: 'قبل صفقتك الجاية.',
     exEyebrow: 'شركاؤنا', exTitle: 'منصات شركائنا', exSub: 'المنصات الشريكة بتدفع لنا عمولة، وإحنا بنشاركها معاك كاسترداد من رسوم التداول المؤهلة.',
     featuredTag: 'شريك مميز · عرض لفترة محدودة', tradeWith: 'تداول مع', get55: 'واسترد 55% من رسومك.', featuredNote: 'استرداد من رسوم التداول المؤهلة. بتطبق شروط الحساب.', createBybit: 'افتح حساب Bybit',
     searchEx: 'دوّر على منصة', sortFeatured: 'المميز أولًا', sortRate: 'أعلى استرداد', sortAz: 'أبجدي', exCountTxt: '{n} منصات',
@@ -56,7 +56,7 @@ const T = {
     statLive: 'Exchanges with confirmed offers', statTop: 'Top cashback rate', statReview: 'Maximum review time',
     wsEyebrow: 'Your workspace', wsTitle: 'A clearer view.', wsSub: 'From connection to discovery.',
     wsT1: 'Connected accounts', wsD1: 'Your exchange UIDs, together.', wsT2: 'Account activity', wsD2: 'Keep track of what matters.',
-    wsT3: 'Exchange events', wsD3: 'Explore your next opportunity.', wsT4: 'Fee estimates', wsD4: 'Before your next trade.',
+    wsT3: 'Exchange events', wsD3: 'Explore your next opportunity.', wsT4: 'Fee estimates.', wsD4: 'Before your next trade.',
     exEyebrow: 'Partners', exTitle: 'Our exchange partners', exSub: 'Our partner exchanges pay us a commission. We share it with you as cashback on eligible trading fees.',
     featuredTag: 'Featured partner · Limited-time offer', tradeWith: 'Trade with', get55: 'Get 55% cashback.', featuredNote: 'Cashback on eligible trading fees. Account conditions apply.', createBybit: 'Create Bybit account',
     searchEx: 'Search exchanges', sortFeatured: 'Featured first', sortRate: 'Highest cashback', sortAz: 'A–Z', exCountTxt: '{n} exchanges',
@@ -176,6 +176,9 @@ const tf = (k, v) => t(k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
 
 const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  ext: '<path d="M7 17 17 7M8 7h9v9"/>',
+  rings: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
   link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
   chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
   gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8Zm0 0s2-5 4.5-4S15 8 12 8Z"/>',
