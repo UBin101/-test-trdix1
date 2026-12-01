@@ -9,16 +9,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="landing.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="landing.css?v=12">
 </head>
 <body>
 
-<header class="header">
+<header class="header topbar">
   <div class="container header-row">
     <a class="logo" href="#top"><span class="logo-mark"><svg class="logo-spider" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9.2" r="3.2"/><ellipse cx="16" cy="18.6" rx="4.4" ry="5.8"/><g><path d="M14.2 6.4 12.4 3.6"/><path d="M12.6 13.4 9 10.4 9.4 6.6"/><path d="M11.6 16.6 7 15 3.6 16.8"/><path d="M11.6 19.6 7.2 21.4 5.4 25.4"/><path d="M13 22.6 10.6 26 10.8 29.2"/></g><g transform="matrix(-1 0 0 1 32 0)"><path d="M14.2 6.4 12.4 3.6"/><path d="M12.6 13.4 9 10.4 9.4 6.6"/><path d="M11.6 16.6 7 15 3.6 16.8"/><path d="M11.6 19.6 7.2 21.4 5.4 25.4"/><path d="M13 22.6 10.6 26 10.8 29.2"/></g></svg></span><span>TRIDEX</span></a>
     <nav class="nav" id="nav">
-      <a href="#exchanges" data-i18n="navExchanges"></a>
+      <div class="nav-drop" id="exDrop">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span data-i18n="navExchanges"></span><span class="chev" data-icon="chev"></span></button>
+        <div class="mega card" role="menu">
+          <div class="mega-side">
+            <button type="button" class="mega-cat on" data-panel="crypto"><span class="mc-ic" data-icon="coin"></span><span><b data-i18n="mCrypto"></b><small data-i18n="mCryptoD"></small></span><span class="mc-arr" data-icon="arrow"></span></button>
+            <button type="button" class="mega-cat" data-panel="acts"><span class="mc-ic" data-icon="gift"></span><span><b data-i18n="navActivities"></b><small data-i18n="mActsD"></small></span><span class="mc-arr" data-icon="arrow"></span></button>
+            <button type="button" class="mega-cat" data-panel="tools"><span class="mc-ic" data-icon="calc"></span><span><b data-i18n="mTools"></b><small data-i18n="mToolsD"></small></span><span class="mc-arr" data-icon="arrow"></span></button>
+            <button type="button" class="mega-cat" data-panel="promo"><span class="mc-ic" data-icon="star"></span><span><b data-i18n="mPromo"></b><small data-i18n="mPromoD"></small></span><span class="mc-arr" data-icon="arrow"></span></button>
+          </div>
+          <div class="mega-panel" id="megaPanel"></div>
+        </div>
+      </div>
       <a href="#activities" data-i18n="navActivities"></a>
       <a href="#calculator" data-i18n="navCalc"></a>
       <a href="#features" data-i18n="navFeatures"></a>
@@ -26,11 +37,22 @@
       <a href="#patterns" data-i18n="navPatterns"></a>
       <a href="#faq" data-i18n="navFaq"></a>
     </nav>
+    <div class="top-search" id="topSearch">
+      <span class="ts-ic" data-icon="search"></span>
+      <input id="tsInput" type="search" autocomplete="off" data-i18n-ph="searchAll" aria-label="Search">
+      <div class="ts-results card" id="tsResults" hidden></div>
+    </div>
     <div class="header-actions">
-      <button class="icon-btn" id="langToggle" aria-label="Language">EN</button>
-      <button class="icon-btn" id="themeToggle" aria-label="Theme"></button>
       <button class="btn btn-ghost hide-sm" data-open="signin" data-i18n="signIn"></button>
       <button class="btn btn-primary" data-open="signup" data-i18n="signUp"></button>
+      <div class="lang-drop" id="langDrop">
+        <button class="icon-btn" id="langBtn" aria-label="Language" aria-expanded="false"><span data-icon="globe"></span></button>
+        <div class="lang-menu card" hidden>
+          <button type="button" data-lang="ar">العربية</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Theme"></button>
       <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><span data-icon="menu"></span></button>
     </div>
   </div>
@@ -243,6 +265,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
