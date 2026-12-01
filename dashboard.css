@@ -67,7 +67,7 @@
 .side-tier{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;margin-top:auto}
 .side-tier-head{display:flex;justify-content:space-between;align-items:center}
 .side-tier+.app-logout{margin-top:0}
-.tier-badge{font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:99px;background:var(--primary);color:var(--on-primary)}
+.tier-badge{font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary)}
 
 .bell-wrap{position:relative}
 .bell-wrap .icon-btn{position:relative}
@@ -88,7 +88,7 @@
 .kpi-x>div{display:grid;gap:2px;min-width:0}
 .kpi-ic{flex:none;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--primary) 14%,var(--raised));color:var(--primary)}
 .kpi-ic.amber{background:color-mix(in srgb,var(--amber) 14%,var(--raised));color:var(--amber)}
-.kpi-ic.sky{background:color-mix(in srgb,var(--primary-2) 14%,var(--raised));color:var(--primary-2)}
+.kpi-ic.sky{background:color-mix(in srgb,var(--cyan) 14%,var(--raised));color:var(--cyan)}
 .trend{font-style:normal;font-size:.8rem;color:var(--sub)}
 .trend.up{color:var(--good)}
 
@@ -123,7 +123,7 @@
 .reward-hero h2{margin:8px 0 4px}
 .reward-hero p{margin:0}
 .points{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 26px}
-.points b{display:block;font-size:2rem;color:var(--text)}
+.points b{display:block;font-size:2rem;background:linear-gradient(90deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .points small{color:var(--sub)}
 .sec-title{margin:8px 0 0}
 .missions{display:grid;gap:10px}
@@ -131,7 +131,7 @@
 .mission [data-icon]{flex:none;width:42px;height:42px;border-radius:12px;background:var(--raised);color:var(--primary)}
 .mission-body{flex:1;display:grid;gap:6px;min-width:0}
 .mission-body div:first-child{display:flex;justify-content:space-between;gap:8px}
-.mission .pts{color:var(--text);font-weight:700;white-space:nowrap}
+.mission .pts{color:var(--amber);font-weight:700;white-space:nowrap}
 .camp.joined .btn{background:var(--raised);color:var(--good)}
 
 textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;color:var(--text);font:inherit;resize:vertical}
@@ -165,3 +165,12 @@ textarea:focus{border-color:var(--primary)}
 .co-row span{color:var(--sub)}
 .co-row.big b{font-size:1.8rem}
 .compare{display:grid;gap:12px;margin-top:6px}
+
+/* ---- v7: accent touches ---- */
+.app-nav a.active{background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--text)}
+.app-nav a.active [data-icon]{color:var(--primary)}
+[data-theme="dark"] .app-nav a.active [data-icon]{color:#a5b4fc}
+.coin-ic{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 22%,var(--raised)),color-mix(in srgb,var(--cyan) 14%,var(--raised)))}
+.mission:nth-child(2) [data-icon],.quick a:nth-child(2) [data-icon]{color:var(--cyan)}
+.mission:nth-child(3) [data-icon],.quick a:nth-child(3) [data-icon]{color:var(--primary-2)}
+.mission:nth-child(4) [data-icon],.quick a:nth-child(4) [data-icon]{color:var(--amber)}
